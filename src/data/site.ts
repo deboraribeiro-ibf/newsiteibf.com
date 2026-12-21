@@ -11,7 +11,8 @@ export const contato = {
     {
       cidade: 'Londrina (PR)',
       papel: 'Sede administrativa',
-      linhas: ['Av. Aminthas de Barros, 611, sala 04', 'Ipanema, Londrina/PR', 'CEP 86015-180'],
+      // Endereço omitido enquanto a sede muda de escritório. Preencha as linhas quando o novo estiver definido.
+      linhas: [] as string[],
     },
     {
       cidade: 'Curitiba (PR)',

@@ -80,7 +80,7 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
           <div>
             <h2>Endereços</h2>
             {contato.enderecos.map((e) => (
-              <address><strong>{e.cidade}</strong><br />{e.linhas.join(', ')}</address>
+              <address><strong>{e.cidade}</strong><br />{e.linhas.length ? e.linhas.join(', ') : e.papel}</address>
             ))}
           </div>
           <div>
