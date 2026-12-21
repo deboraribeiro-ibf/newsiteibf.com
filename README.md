@@ -54,16 +54,35 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 
 ## Pendências
 
+### Conteúdo (depende do IBF / diretor)
 - [ ] Logo oficial em SVG (versão integral ou reduzida dentro do círculo)
-- [ ] Validar números: proprietários, hectares, árvores, volume
-- [ ] Confirmar datas da linha do tempo e fontes do cenário de mercado
-- [ ] Preencher o painel de preços (produto, unidade, origem, data, fonte)
-- [ ] Validar com o diretor: propósito, missão, visão e valores
+- [ ] Link da landing page da Floresta Modelo (`links.florestaModelo` em `src/data/site.ts`)
+- [ ] Números do topo: proprietários, hectares, árvores
+- [ ] Números da produção: hectares, árvores em manejo, volume estimado
+- [ ] Datas da linha do tempo marcadas [A CONFIRMAR]
+- [ ] Fontes do cenário de mercado (R$ 23,6 bi, R$ 18,8 bi, 32,1%, 21 mi m³)
+- [ ] Painel de preços: origem, data e fonte de cada produto
+- [ ] Países do mapa (origem e mercados)
+- [ ] Aprovação de propósito, missão, visão e valores
 - [ ] Data e frase do próximo Workshop
-- [ ] Confirmar endereços do blog e do site ambiental (`src/data/site.ts`)
-- [ ] Texto oficial da política de privacidade
-- [ ] No lançamento: remover a meta `noindex` de `src/layouts/Base.astro` e liberar `User-agent: *` em `public/robots.txt`
-- [ ] Avaliar repositório privado (hoje o código-fonte e os vídeos estão públicos no GitHub)
+- [ ] Endereços do blog e do site ambiental (.org)
+- [ ] Novo endereço da sede em Londrina
+- [ ] Texto oficial da política de privacidade (LGPD)
+- [ ] Foto definitiva de embarcação (hoje provisória do Unsplash)
+- [ ] Decidir seção "Quem conduz" (retratos do Jasiel e equipe)
+
+### Copy
+- [ ] Revisar dobra a dobra: portas, institucional, história, produção, aplicações, mercado, negócios, visita, workshop
+- [ ] Revisar as páginas Mogno africano e Perguntas frequentes à luz da diretriz
+
+### Técnico e lançamento
+- [ ] Conectar Cloudflare Pages (ou Netlify) e tornar o repositório privado (ver `PUBLICAR.md`)
+- [ ] Apontar o domínio do IBF
+- [ ] No lançamento: remover a meta `noindex` (`src/layouts/Base.astro`), a linha `X-Robots-Tag` (`public/_headers`) e liberar `User-agent: *` em `public/robots.txt`
+- [ ] Imagem de compartilhamento (og:image) para WhatsApp e redes
+- [ ] Decidir integração do formulário (hoje abre o WhatsApp) com CRM ou e-mail
+- [ ] Analytics, se houver, com aviso de cookies (LGPD)
+- [ ] Teste em aparelhos reais (iPhone/Safari e Android)
 
 ## Publicação
 
