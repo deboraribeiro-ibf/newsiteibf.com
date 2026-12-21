@@ -56,7 +56,7 @@ export const institucional = {
 };
 
 // 3c. Frase sobre a folha do mogno
-export const frase = 'Quem planta com tempo colhe legado.';
+export const frase = 'Boas escolhas sustentam o amanhã.';
 
 // 4. História (linha do tempo horizontal)
 export const linhaDoTempo = [
