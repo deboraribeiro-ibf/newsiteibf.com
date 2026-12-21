@@ -1,0 +1,30 @@
+---
+// Vídeo de fundo em loop, sem som. Os vídeos ficam em public/media/<nome>.mp4 com pôster <nome>.jpg.
+// Toca só quando a seção está na tela; com "reduzir movimento" ligado, mostra apenas a imagem parada.
+import { u } from '../lib/url';
+interface Props { nome: string; intensidade?: 'forte' | 'leve' }
+const { nome, intensidade = 'forte' } = Astro.props;
+const prioridade = nome === 'heroi';
+---
+<div class:list={['fundo', `fundo-${intensidade}`]} aria-hidden="true">
+  <video
+    class="fundo-video"
+    data-fundo
+    poster={u(`/media/${nome}.jpg`)}
+    muted
+    loop
+    playsinline
+    preload={prioridade ? 'auto' : 'none'}
+    autoplay={prioridade}
+  >
+    <source src={u(`/media/${nome}.mp4`)} type="video/mp4" />
+  </video>
+</div>
+
+<style>
+  .fundo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .fundo-video { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+  .fundo::after { content: ''; position: absolute; inset: 0; }
+  .fundo-forte::after { background: linear-gradient(180deg, rgba(12,55,51,0.55) 0%, rgba(12,55,51,0.5) 40%, rgba(12,55,51,0.94) 100%); }
+  .fundo-leve::after { background: linear-gradient(180deg, rgba(12,55,51,0.15), rgba(12,55,51,0.35)); }
+</style>

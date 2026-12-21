@@ -1,0 +1,143 @@
+// Copy da página inicial, dobra a dobra.
+// Tudo marcado com AV (a validar) ou AC (a confirmar) aparece no site como marcador
+// tracejado até o diretor validar o dado. Nunca substitua por números inventados.
+
+export const AV = '[A VALIDAR]';
+export const AC = '[A CONFIRMAR]';
+
+const anosDeHistoria = new Date().getFullYear() - 1948;
+
+// 1. Topo
+export const heroi = {
+  titulo: 'Da terra à madeira nobre',
+  texto:
+    'O IBF atua em toda a cadeia do mogno africano: produção florestal, conhecimento técnico, indústria e comércio da madeira.',
+  contadores: [
+    { valor: AV, rotulo: 'proprietários com terra no IBF' },
+    { valor: AV, rotulo: 'hectares de mogno africano plantados' },
+    { valor: AV, rotulo: 'árvores plantadas' },
+    { valor: anosDeHistoria, rotulo: 'anos de história familiar com florestas' },
+  ],
+};
+
+// 2. Portas de entrada
+export const portas = [
+  { id: 'adquirir', titulo: 'Quero adquirir terra e formar uma floresta', texto: 'Propriedade no seu nome, operação conduzida pelo IBF.' },
+  { id: 'vender', titulo: 'Quero vender a madeira que já tenho plantada', texto: 'Avaliação da floresta e conexão com compradores.' },
+  { id: 'comprar', titulo: 'Quero comprar madeira', texto: 'Mogno africano de floresta plantada, com origem documentada.' },
+];
+
+// 3. Institucional
+export const institucional = {
+  titulo: 'Uma família que planta árvores desde 1948',
+  historia: [
+    'A história do IBF começa na Fazenda Granada, em Herculândia (SP), onde Juan Martinez Garcia e Edith Aquino Garcia cultivavam plantas da Mata Atlântica.',
+    'A segunda geração levou o trabalho ao Paraná. Em 1989, Higino Aquino começou a recuperar uma antiga cascalheira degradada em Apucarana, com espécies pioneiras.',
+    'Em 2006, a terceira geração fundou o Instituto Brasileiro de Florestas para transformar esse conhecimento em produção florestal profissional.',
+  ],
+  proposito: 'Fazer da floresta um patrimônio que atravessa gerações.',
+  missao:
+    'Estruturar propriedades rurais e conduzir a produção de mogno africano com rigor técnico e transparência, da implantação à comercialização da madeira, conservando as áreas nativas de cada propriedade.',
+  visao:
+    'Ser a operação florestal mais transparente do Brasil, com cada talhão acompanhado e cada venda de madeira documentada.',
+  valores: [
+    { nome: 'Transparência', texto: 'Informação clara sobre a propriedade, a operação e o mercado, com dados que podem ser verificados.' },
+    { nome: 'Rigor técnico', texto: 'Decisões de manejo baseadas em engenharia florestal, inventário e ciência.' },
+    { nome: 'Respeito à terra', texto: 'Produção que conserva as áreas nativas e cuida do solo e da água de cada propriedade.' },
+    { nome: 'Responsabilidade', texto: 'Compromissos claros com proprietários, equipes e comunidades onde atuamos.' },
+    { nome: 'Constância', texto: 'Floresta é trabalho de longo prazo. Cada etapa é feita no seu tempo, sem atalhos.' },
+    { nome: 'Eficiência', texto: 'Processos padronizados, uso de tecnologia e melhoria contínua em toda a operação.' },
+  ],
+  unidades: [
+    { cidade: 'Londrina (PR)', papel: 'Sede administrativa' },
+    { cidade: 'Curitiba (PR)', papel: 'Unidade de tecnologia' },
+    { cidade: 'Apucarana (PR)', papel: 'Click Mudas' },
+  ],
+};
+
+// 4. História (linha do tempo horizontal)
+export const linhaDoTempo = [
+  { ano: '1948', titulo: 'Raízes na Mata Atlântica', texto: 'A família Aquino Garcia começa a cultivar espécies nativas na Fazenda Granada, em Herculândia (SP).' },
+  { ano: AC, titulo: 'O auge do mogno brasileiro', texto: 'A madeira nativa da Amazônia abastece o mercado internacional de móveis, embarcações e construção.' },
+  { ano: '1975', confirmar: true, titulo: 'O mogno africano chega ao Brasil', texto: 'Os primeiros plantios da espécie no país abrem caminho para uma alternativa plantada à madeira nativa.' },
+  { ano: '1989', titulo: 'Recuperar o que foi degradado', texto: 'Higino Aquino inicia a restauração de uma cascalheira em Apucarana (PR) com espécies pioneiras.' },
+  { ano: AC, titulo: 'A origem passa a importar', texto: 'Mercados internacionais passam a exigir rastreabilidade e origem documentada da madeira tropical.' },
+  { ano: '2006', titulo: 'Nasce o IBF', texto: 'Os irmãos Aquino fundam o Instituto Brasileiro de Florestas.' },
+  { ano: AC, titulo: 'A silvicultura ganha escala', texto: 'O plantio comercial de madeira nobre se consolida no Brasil como atividade de longo prazo.' },
+  { ano: 'Hoje', titulo: 'Uma estrutura completa', texto: 'Propriedade rural, produção florestal e comercialização da madeira conectadas em uma só operação.' },
+];
+
+// 5. Produção (cena fixada)
+export const producao = {
+  titulo: 'O mogno não tem pressa. O manejo também não.',
+  divisao:
+    'A propriedade é sua, com titularidade e documentação. A operação florestal é conduzida pelo IBF, com engenheiros florestais, dentro do modelo contratado.',
+  etapas: [
+    { nome: 'Plantio', texto: 'Preparo do solo, plantio e cuidados intensivos nos primeiros anos, quando a floresta se estabelece.' },
+    { nome: 'Manejo', texto: 'Podas e desbastes conduzidos por engenheiros florestais formam troncos retos e madeira de maior qualidade.' },
+    { nome: 'Inventário florestal', texto: 'Medições periódicas registram crescimento, volume e sanidade de cada talhão. Você acompanha tudo pelo aplicativo.' },
+    { nome: 'Qualidade da madeira', texto: 'No fim do ciclo, a madeira é classificada e destinada ao mercado como toras, serrados ou lâminas.' },
+  ],
+  contadores: [
+    { valor: AV, rotulo: 'hectares plantados' },
+    { valor: AV, rotulo: 'árvores em manejo' },
+    { valor: AV, rotulo: 'm³ de volume estimado' },
+  ],
+};
+
+// 6. Mercado
+export const mercado = {
+  titulo: 'Onde o mogno africano nasce, cresce e é consumido',
+  texto:
+    'A espécie é nativa da África Ocidental e Central. Hoje, florestas plantadas no Brasil abastecem compradores sobretudo da Europa e da América do Norte.',
+  // códigos ISO 3166 numéricos (world-atlas). Listas a validar com a equipe comercial.
+  produtores: ['076', '288', '384', '566', '120'],
+  consumidores: ['840', '124', '276', '250', '826', '380', '724', '528', '056', '620'],
+  tabela: [
+    { produto: 'Tora', unidade: 'm³' },
+    { produto: 'Madeira serrada', unidade: 'm³' },
+    { produto: 'Lâmina', unidade: 'm²' },
+  ],
+  nota: 'Preços variam por produto, classe, origem e data. Nenhuma cotação isolada representa o preço do mogno africano.',
+  cenario: [
+    { valor: 'R$ 23,6 bi', texto: 'movimentados pela produção florestal no Brasil' },
+    { valor: 'R$ 18,8 bi', texto: 'desse total vêm da silvicultura' },
+    { valor: '32,1%', texto: 'do valor da produção de florestas plantadas está em Minas Gerais' },
+    { valor: '21 mi m³', texto: 'por ano é a demanda de madeira projetada, quatro vezes a atual' },
+  ],
+};
+
+// 7. Negócios
+export const negocios = [
+  {
+    id: 'adquirir',
+    titulo: 'Adquirir terra e formar uma floresta',
+    texto: 'Você adquire a propriedade rural, com transferência da titularidade. O IBF conduz implantação, manutenção, manejo, desbastes e a comercialização da madeira.',
+    verificar: ['Matrícula, reserva legal e documentação da área', 'Escopo, prazos e reajuste do contrato de operação', 'Custos não incluídos, como ITBI, escritura e ITR'],
+    botao: 'Conversar sobre propriedades',
+    mensagem: 'Olá! Quero conversar sobre adquirir uma propriedade e formar uma floresta com o IBF.',
+  },
+  {
+    id: 'vender',
+    titulo: 'Vender a madeira que já está plantada',
+    texto: 'Para quem já tem mogno africano plantado: o IBF avalia a floresta e conecta a madeira a compradores, por plataformas próprias e de parceiros.',
+    verificar: ['Inventário florestal atualizado', 'Idade, espaçamento e histórico de manejo', 'Documentação ambiental e de origem'],
+    botao: 'Enviar dados da minha floresta',
+    mensagem: 'Olá! Tenho mogno africano plantado e quero avaliar a venda da madeira.',
+  },
+  {
+    id: 'comprar',
+    titulo: 'Comprar madeira',
+    texto: 'Para indústrias e compradores: mogno africano de floresta plantada, com origem documentada.',
+    verificar: ['Produto e especificação: tora, serrado ou lâmina', 'Volume e regularidade de fornecimento', 'Documentação de origem e rastreabilidade'],
+    botao: 'Consultar disponibilidade',
+    mensagem: 'Olá! Represento um comprador e quero consultar a disponibilidade de madeira de mogno africano.',
+  },
+];
+
+// 9. Workshop
+export const workshop = {
+  titulo: 'Workshop Mogno Africano',
+  data: AV,
+  frase: AV,
+};

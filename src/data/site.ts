@@ -6,7 +6,7 @@ export const contato = {
   email: 'contato@ibflorestas.org.br',
   whatsapp:
     'https://api.whatsapp.com/send?phone=5511985320039&text=' +
-    encodeURIComponent('Olá! Quero saber mais sobre as florestas de mogno africano do IBF.'),
+    encodeURIComponent('Olá! Quero conversar com a equipe do IBF.'),
   enderecos: [
     {
       cidade: 'Londrina (PR)',
@@ -32,34 +32,18 @@ export const redes = [
 ];
 
 export const menu = [
-  { label: 'Como funciona', href: '/#como-funciona' },
-  { label: 'O mogno africano', href: '/mogno-africano' },
-  { label: 'Quem somos', href: '/quem-somos' },
-  { label: 'Dúvidas', href: '/perguntas-frequentes' },
+  { label: 'Institucional', href: '/#institucional' },
+  { label: 'Produção', href: '/#producao' },
+  { label: 'Mercado', href: '/#mercado' },
+  { label: 'Negócios', href: '/#negocios' },
 ];
 
-export const etapas = [
-  {
-    titulo: 'Aquisição da propriedade',
-    ibf: 'O IBF disponibiliza a área, faz a due diligence e transfere a titularidade.',
-    voce: 'A terra passa para o seu nome, com matrícula individual e documentação correspondente.',
-  },
-  {
-    titulo: 'Implantação da floresta',
-    ibf: 'O IBF executa preparo do solo, plantio e todas as etapas de implantação.',
-    voce: 'A operação florestal é contratada com o IBF, em condições definidas em contrato.',
-  },
-  {
-    titulo: 'Manutenção e manejo',
-    ibf: 'Engenheiros florestais conduzem manutenção, acompanhamento técnico, manejo e desbastes.',
-    voce: 'Você acompanha a operação pelo aplicativo Florestas com Propósito e por relatórios anuais.',
-  },
-  {
-    titulo: 'Comercialização da madeira',
-    ibf: 'O IBF conduz a madeira à comercialização, conforme o planejamento da operação.',
-    voce: 'A propriedade, terra e floresta, segue sua e pode ser vendida a qualquer momento.',
-  },
-];
+export const links = {
+  blog: 'https://ibflorestas.com.br/blog/', // TODO confirmar endereço do blog
+  ambiental: 'https://ibflorestas.org.br', // TODO confirmar site ambiental (.org)
+  workshop: 'https://workshopmognoafricano.org.br',
+  clickMudas: 'https://clickmudas.com.br',
+};
 
 export const faq = [
   {

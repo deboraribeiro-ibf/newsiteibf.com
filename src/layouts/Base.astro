@@ -1,21 +1,23 @@
 ---
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/newsreader/wght-italic.css';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource-variable/montserrat';
 import '../styles/global.css';
-import { menu, contato, redes } from '../data/site';
+import Logo from '../components/Logo.astro';
+import { menu, contato, redes, links } from '../data/site';
 import { u } from '../lib/url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** true quando a página abre sobre fundo escuro (topo transparente) */
+  heroiEscuro?: boolean;
 }
 const {
   title,
-  description = 'Seja dono de uma floresta de mogno africano: a terra e as árvores no seu nome, com plantio e gestão feitos pelo IBF.',
+  description = 'O IBF conecta propriedade rural, produção florestal de mogno africano e comercialização de madeira nobre.',
+  heroiEscuro = false,
 } = Astro.props;
-const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : 'IBF Instituto Brasileiro de Florestas | Mogno africano';
-const path = Astro.url.pathname;
+const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : 'IBF Instituto Brasileiro de Florestas | Mogno africano, da terra à madeira nobre';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -28,29 +30,26 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#17331f" />
+    <meta name="theme-color" content="#0c3733" />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <div class="progresso" aria-hidden="true"></div>
+    <header class:list={['topo', { solido: !heroiEscuro }]} data-heroi-escuro={heroiEscuro ? '' : undefined}>
       <div class="largura topo-linha">
-        <a href={u('/')} class="marca" aria-label="IBF, página inicial">
-          <span class="marca-sigla">IBF</span>
-          <span class="marca-nome">Instituto Brasileiro<br />de Florestas</span>
-        </a>
+        <a href={u('/')} class="marca" aria-label="IBF, página inicial"><Logo /></a>
+        <nav class="menu" aria-label="Principal">
+          {menu.map((m) => <a href={u(m.href)} data-secao={m.href.split('#')[1]}>{m.label}</a>)}
+        </nav>
+        <a class="link-noticias" href={links.blog}>Notícias do mercado</a>
+        <a class="botao" href={u('/#visita')}>Visitar o Polo<span class="longo">&nbsp;Florestal</span></a>
         <details class="menu-mobile">
           <summary>Menu</summary>
           <nav aria-label="Principal (celular)">
             {menu.map((m) => <a href={u(m.href)}>{m.label}</a>)}
-            <a href={u('/contato')}>Fale com a equipe</a>
+            <a href={links.blog}>Notícias do mercado</a>
           </nav>
         </details>
-        <nav class="menu" aria-label="Principal">
-          {menu.map((m) => (
-            <a href={u(m.href)} aria-current={path.replace(/\/$/, '').endsWith(m.href) ? 'page' : undefined}>{m.label}</a>
-          ))}
-        </nav>
-        <a href={u('/contato')} class="botao botao-pequeno">Fale com a equipe</a>
       </div>
     </header>
 
@@ -59,30 +58,64 @@ const path = Astro.url.pathname;
     </main>
 
     <footer class="rodape">
-      <div class="largura rodape-grade">
-        <div>
-          <p class="rodape-marca">IBF</p>
-          <p>Florestas de mogno africano desde 2006.</p>
-          <p><a href={contato.telefoneHref}>{contato.telefone}</a><br /><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+      <div class="largura">
+        <div class="rodape-grade">
+          <div>
+            <a href={u('/')} class="marca" aria-label="IBF, página inicial"><Logo /></a>
+            <p style="margin-top:1.25rem">Propriedade rural, produção florestal e comercialização de madeira nobre.</p>
+            <p><a href={contato.telefoneHref}>{contato.telefone}</a><br /><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+          </div>
+          <div>
+            <h2>Serviços</h2>
+            <ul>
+              <li><a href={u('/#negocios')}>Empreendimento florestal</a></li>
+              <li><a href={u('/#visita')}>Polo Florestal</a></li>
+              <li><a href={links.workshop} rel="noopener">Workshop Mogno Africano</a></li>
+              <li><a href={links.clickMudas} rel="noopener">Loja Click Mudas</a></li>
+              <li><a href={u('/perguntas-frequentes')}>Perguntas frequentes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Endereços</h2>
+            {contato.enderecos.map((e) => (
+              <address><strong>{e.cidade}</strong><br />{e.linhas.join(', ')}</address>
+            ))}
+          </div>
+          <div>
+            <h2>Acompanhe</h2>
+            <ul>
+              <li><a href={links.blog}>Notícias do mercado</a></li>
+              {redes.map((r) => <li><a href={r.href} rel="noopener" target="_blank">{r.nome}</a></li>)}
+            </ul>
+          </div>
         </div>
-        {contato.enderecos.map((e) => (
-          <address>
-            <strong>{e.cidade}</strong>
-            <span class="papel">{e.papel}</span>
-            {e.linhas.map((l) => <span>{l}</span>)}
-          </address>
-        ))}
-        <div>
-          <strong>Acompanhe</strong>
-          <ul class="redes">
-            {redes.map((r) => <li><a href={r.href} rel="noopener" target="_blank">{r.nome}</a></li>)}
-          </ul>
+        <p class="rodape-mudas">O IBF não faz doação de mudas. Para projetos de reflorestamento e educação ambiental, acesse o <a href={links.ambiental}>Conteúdo ambiental</a>.</p>
+        <div class="rodape-legal">
+          <span>{contato.razaoSocial}, CNPJ {contato.cnpj}</span>
+          <a href={u('/politica-de-privacidade')}>Política de privacidade</a>
         </div>
-      </div>
-      <div class="largura rodape-legal">
-        <span>{contato.razaoSocial}, CNPJ {contato.cnpj}</span>
-        <a href={u('/politica-de-privacidade')}>Política de privacidade</a>
       </div>
     </footer>
+
+    <script>
+      // Topo: transparente sobre o herói escuro, sólido depois; some ao rolar para baixo.
+      const topo = document.querySelector<HTMLElement>('.topo')!;
+      const barra = document.querySelector<HTMLElement>('.progresso')!;
+      const escuro = topo.hasAttribute('data-heroi-escuro');
+      let ultimo = 0;
+      const aoRolar = () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        barra.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        if (escuro) topo.classList.toggle('solido', y > innerHeight * 0.7);
+        topo.classList.toggle('escondido', y > ultimo && y > innerHeight && !topo.querySelector('details[open]'));
+        ultimo = y;
+      };
+      addEventListener('scroll', aoRolar, { passive: true });
+      aoRolar();
+      document.querySelectorAll('.menu-mobile nav a').forEach((a) =>
+        a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+      );
+    </script>
   </body>
 </html>

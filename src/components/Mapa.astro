@@ -1,0 +1,58 @@
+---
+// Mapa-múndi gerado no build (sem dependência no navegador).
+import { feature } from 'topojson-client';
+import { geoEqualEarth, geoPath } from 'd3-geo';
+import world from 'world-atlas/countries-110m.json';
+import { mercado } from '../data/conteudo';
+
+const W = 960, H = 500;
+const geo: any = feature(world as any, (world as any).objects.countries);
+geo.features = geo.features.filter((f: any) => f.id !== '010'); // sem Antártida
+const proj = geoEqualEarth().fitExtent([[0, 10], [W, H - 10]], geo);
+const path = geoPath(proj);
+
+const prod = new Set(mercado.produtores);
+const cons = new Set(mercado.consumidores);
+const paises = geo.features.map((f: any) => ({
+  d: path(f),
+  papel: prod.has(f.id) ? 'produtor' : cons.has(f.id) ? 'consumidor' : '',
+}));
+
+// arcos do Brasil para os principais destinos
+const centro = (id: string) => {
+  const f = geo.features.find((x: any) => x.id === id);
+  return path.centroid(f);
+};
+const origem = centro('076');
+const destinos = ['840', '124', '276', '250', '826'].map(centro);
+const arcos = destinos.map(([x, y]) => {
+  const [ox, oy] = origem;
+  const mx = (ox + x) / 2, my = Math.min(oy, y) - 70;
+  return `M${ox.toFixed(1)},${oy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+});
+---
+<svg class="mapa" data-fase="3" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa-múndi: países de origem e produção do mogno africano e principais mercados consumidores">
+  <g class="paises">
+    {paises.map((p: any) => <path d={p.d} class={p.papel || undefined} />)}
+  </g>
+  <g class="arcos">
+    {arcos.map((d) => <path d={d} pathLength="1" />)}
+  </g>
+  <circle class="origem" cx={origem[0]} cy={origem[1]} r="5" />
+</svg>
+
+<style>
+  .mapa { width: 100%; height: auto; }
+  .paises path { fill: rgba(252, 239, 226, 0.12); stroke: var(--escuro); stroke-width: 0.5; transition: fill 0.6s; }
+  :global(.mapa[data-fase='1']) .produtor,
+  :global(.mapa[data-fase='2']) .produtor,
+  :global(.mapa[data-fase='3']) .produtor { fill: var(--lima); }
+  :global(.mapa[data-fase='2']) .consumidor,
+  :global(.mapa[data-fase='3']) .consumidor { fill: var(--creme); }
+  .arcos path { fill: none; stroke: var(--lima); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
+  :global(.mapa[data-fase='3']) .arcos path { stroke-dashoffset: 0; }
+  .origem { fill: var(--lima); stroke: var(--escuro); stroke-width: 2; }
+  @media (prefers-reduced-motion: reduce) {
+    .paises path, .arcos path { transition: none; }
+  }
+</style>

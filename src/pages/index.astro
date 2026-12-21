@@ -1,100 +1,447 @@
 ---
+import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
-import Aneis from '../components/Aneis.astro';
-import Contato from '../components/Contato.astro';
-import { etapas, faq, contato } from '../data/site';
-import { u } from '../lib/url';
+import Tronco from '../components/Tronco.astro';
+import Mapa from '../components/Mapa.astro';
+import Fundo from '../components/Fundo.astro';
+import { heroi, portas, institucional, linhaDoTempo, producao, mercado, negocios, workshop, AV, AC } from '../data/conteudo';
+import { contato, links } from '../data/site';
+
+const pendente = (v: unknown) => typeof v === 'string' && v.startsWith('[');
+const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&text=${encodeURIComponent(msg)}`;
 ---
-<Base>
-  <section class="heroi largura">
-    <div class="heroi-texto">
-      <h1>Uma floresta de mogno africano no seu nome</h1>
-      <p class="lead">A terra e as árvores são suas, com matrícula individual. O IBF planta, cuida da floresta e ajuda a vender a madeira ao fim do ciclo de 18 anos.</p>
-      <div class="acoes">
-        <a class="botao" href={contato.whatsapp} rel="noopener" target="_blank">Conversar no WhatsApp</a>
-        <a class="botao botao-secundario" href="#como-funciona">Entender como funciona</a>
+<Base heroiEscuro>
+  <!-- 1. TOPO -->
+  <section class="heroi escura" id="inicio">
+    <Fundo nome="heroi" intensidade="forte" />
+    <div class="largura heroi-conteudo">
+      <h1 class="heroi-titulo">{heroi.titulo}</h1>
+      <p class="lead heroi-texto">{heroi.texto}</p>
+      <div class="heroi-acoes">
+        <a class="botao" href="#visita">Visitar o Polo Florestal</a>
+        <a class="botao botao-linha" href="#institucional">Conhecer o IBF</a>
       </div>
-      <dl class="fatos">
-        <div><dt>Desde</dt><dd>2006</dd></div>
-        <div><dt>Ciclo até o corte final</dt><dd>18 anos</dd></div>
+      <dl class="contadores">
+        {heroi.contadores.map((c) => (
+          <div>
+            <dt>{c.rotulo}</dt>
+            <dd>{pendente(c.valor) ? <span class="av">{c.valor}</span> : <span data-contar={c.valor}>{c.valor}</span>}</dd>
+          </div>
+        ))}
       </dl>
     </div>
-    <Aneis />
   </section>
 
-  <section class="secao" id="como-funciona">
+  <!-- 2. PORTAS DE ENTRADA -->
+  <section class="portas" aria-label="Como podemos ajudar">
+    <div class="portas-grade">
+      {portas.map((p) => (
+        <a class="porta" href={`#${p.id}`}>
+          <span class="porta-titulo">{p.titulo}</span>
+          <span class="porta-texto">{p.texto}</span>
+          <svg class="porta-seta" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h22M22 12l8 8-8 8" /></svg>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. INSTITUCIONAL -->
+  <section class="secao institucional" id="institucional">
     <div class="largura">
-      <h2>Como funciona</h2>
-      <p class="lead">A propriedade é sua. A operação florestal é conduzida pelo IBF, dentro do modelo contratado.</p>
-      <ol class="etapas">
-        <li class="etapas-cab" aria-hidden="true"><span></span><span>O que o IBF conduz</span><span>O que é seu</span></li>
-        {etapas.map((e, i) => (
-          <li>
-            <h3><span class="num">{i + 1}</span>{e.titulo}</h3>
-            <p><span class="rotulo-mobile">IBF: </span>{e.ibf}</p>
-            <p><span class="rotulo-mobile">Você: </span>{e.voce}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="secao">
-    <div class="largura duas">
-      <div>
-        <h2>Por que mogno africano</h2>
-        <p>É uma árvore da família das meliáceas, a mesma do mogno brasileiro, de crescimento rápido e madeira nobre: bonita, durável e de alto valor. A demanda vem de moveleiros, estaleiros, construção civil e fabricantes de laminados, no Brasil e fora dele.</p>
-        <p><a href={u('/mogno-africano')}>Saiba mais sobre a espécie</a></p>
-      </div>
-      <div>
-        <h2>Dúvidas comuns</h2>
-        <div class="perguntas">
-          {faq.slice(0, 4).map((f) => (
-            <details><summary>{f.p}</summary><p>{f.r}</p></details>
-          ))}
+      <div class="inst-abertura">
+        <h2 class="revelar-titulo">{institucional.titulo}</h2>
+        <div class="inst-historia">
+          {institucional.historia.map((t) => <p class="revelar">{t}</p>)}
         </div>
-        <p style="margin-top:1.25rem"><a href={u('/perguntas-frequentes')}>Ver todas as perguntas</a></p>
+      </div>
+
+      <div class="declaracoes">
+        <div class="declaracao proposito revelar">
+          <h3>Propósito</h3>
+          <p>{institucional.proposito}</p>
+        </div>
+        <div class="declaracao revelar">
+          <h3>Missão</h3>
+          <p>{institucional.missao}</p>
+        </div>
+        <div class="declaracao revelar">
+          <h3>Visão</h3>
+          <p>{institucional.visao}</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <Contato />
+  <!-- 3b. Faixa de imagem -->
+  <section class="faixa escura" aria-hidden="true">
+    <Fundo nome="faixa" intensidade="leve" />
+  </section>
 
+  <section class="secao institucional institucional-valores">
+    <div class="largura">
+      <div class="valores">
+        <h3 class="valores-titulo">Valores</h3>
+        <ul>
+          {institucional.valores.map((v) => (
+            <li class="valor revelar"><strong>{v.nome}</strong><span>{v.texto}</span></li>
+          ))}
+        </ul>
+      </div>
+      <ul class="unidades">
+        {institucional.unidades.map((x) => <li><strong>{x.cidade}</strong> {x.papel}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. HISTÓRIA -->
+  <section class="historia escura" id="historia">
+    <Fundo nome="historia" intensidade="forte" />
+    <div class="historia-pin">
+      <div class="largura historia-cab">
+        <h2>História</h2>
+        <p>Da madeira nativa à floresta plantada: o caminho que levou ao IBF.</p>
+      </div>
+      <div class="historia-trilho">
+        <ol class="historia-faixa">
+          {linhaDoTempo.map((m) => (
+            <li class="marco">
+              <span class="marco-ano">
+                {pendente(m.ano) ? <span class="av">{m.ano}</span> : m.ano}
+                {m.confirmar && <span class="av">{AC}</span>}
+              </span>
+              <h3>{m.titulo}</h3>
+              <p>{m.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="historia-linha" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRODUÇÃO -->
+  <section class="producao" id="producao">
+    <div class="producao-pin">
+      <div class="largura producao-grade">
+        <div class="producao-texto">
+          <h2>{producao.titulo}</h2>
+          <ol class="etapas">
+            {producao.etapas.map((e, i) => (
+              <li class="etapa" data-etapa={i}>
+                <h3><span class="etapa-num">{i + 1}</span>{e.nome}</h3>
+                <p>{e.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="producao-visual">
+          <div class="tronco-camada"><Tronco /></div>
+          <p class="tronco-ano" aria-hidden="true">Ano <span>18</span> de 18</p>
+        </div>
+      </div>
+    </div>
+    <div class="largura producao-pe">
+      <p class="lead producao-divisao">{producao.divisao}</p>
+      <dl class="contadores contadores-claros">
+        {producao.contadores.map((c) => (
+          <div><dt>{c.rotulo}</dt><dd>{pendente(c.valor) ? <span class="av">{c.valor}</span> : <span data-contar={c.valor}>{c.valor}</span>}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. MERCADO -->
+  <section class="secao mercado escura" id="mercado">
+    <div class="largura">
+      <div class="mercado-cab">
+        <h2>{mercado.titulo}</h2>
+        <p class="lead">{mercado.texto}</p>
+      </div>
+      <div class="mercado-mapa">
+        <Mapa />
+        <ul class="legenda">
+          <li class="leg-produtor">Origem e produção</li>
+          <li class="leg-consumidor">Principais mercados consumidores</li>
+          <li class="leg-arco">Fluxo da madeira plantada no Brasil</li>
+          <li><span class="av">{AV}</span> países a validar com a equipe comercial</li>
+        </ul>
+      </div>
+
+      <div class="mercado-grade">
+        <div>
+          <h3>Painel de referência de preços</h3>
+          <div class="tabela-wrap">
+            <table>
+              <thead><tr><th>Produto</th><th>Unidade</th><th>Origem</th><th>Data</th><th>Fonte</th></tr></thead>
+              <tbody>
+                {mercado.tabela.map((l) => (
+                  <tr><td>{l.produto}</td><td>{l.unidade}</td><td><span class="av">{AV}</span></td><td><span class="av">{AV}</span></td><td><span class="av">{AV}</span></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="nota">{mercado.nota}</p>
+          <a class="botao botao-linha" href={links.blog}>Ver painel completo de mercado</a>
+        </div>
+        <div>
+          <h3>Florestas plantadas no Brasil</h3>
+          <ul class="cenario">
+            {mercado.cenario.map((c) => <li><strong>{c.valor}</strong><span>{c.texto}</span></li>)}
+          </ul>
+          <p class="nota">Fonte: <span class="av">{AC}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NEGÓCIOS -->
+  <section class="secao negocios" id="negocios">
+    <div class="largura">
+      <h2 class="revelar-titulo">Três caminhos com o IBF</h2>
+      <div class="negocios-grade">
+        {negocios.map((n) => (
+          <article class="negocio revelar" id={n.id}>
+            <h3>{n.titulo}</h3>
+            <p>{n.texto}</p>
+            <p class="verificar-titulo">Antes de decidir, verifique</p>
+            <ul class="verificar">{n.verificar.map((v) => <li>{v}</li>)}</ul>
+            <a class="botao botao-escuro" href={wa(n.mensagem)} rel="noopener" target="_blank">{n.botao}</a>
+          </article>
+        ))}
+      </div>
+      <div class="negocios-polo">
+        <p>Conheça a operação de perto antes de qualquer decisão.</p>
+        <a class="botao" href="#visita">Visitar o Polo Florestal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. VISITA -->
+  <section class="secao visita escura" id="visita">
+    <Fundo nome="visita" intensidade="forte" />
+    <div class="largura visita-grade">
+      <div>
+        <h2>Venha ver de perto</h2>
+        <p class="lead">A floresta que cresce no seu nome está a uma visita de distância. Conte quem você é e o que quer conhecer, e a equipe do IBF combina a data com você.</p>
+        <p>Prefere falar agora? <a href={contato.telefoneHref}>{contato.telefone}</a> ou <a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+      </div>
+      <form class="formulario" id="form-visita" novalidate>
+        <label>Nome<input name="nome" autocomplete="name" required /></label>
+        <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" required /></label>
+        <label>Cidade e estado<input name="cidade" autocomplete="address-level2" /></label>
+        <label>Interesse
+          <select name="interesse">
+            <option>Adquirir terra e formar uma floresta</option>
+            <option>Vender madeira que já tenho plantada</option>
+            <option>Comprar madeira</option>
+            <option>Conhecer o IBF</option>
+          </select>
+        </label>
+        <label class="largo">Quando prefere visitar?<input name="quando" placeholder="Ex.: segunda quinzena de janeiro" /></label>
+        <button class="botao" type="submit">Pedir visita pelo WhatsApp</button>
+        <p class="form-aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. WORKSHOP -->
+  <section class="secao workshop">
+    <div class="largura workshop-grade">
+      <div>
+        <h2>{workshop.titulo}</h2>
+        <p class="lead"><span class="av">{workshop.frase}</span></p>
+      </div>
+      <div class="workshop-acao">
+        <p class="workshop-data">Próxima edição <span class="av">{workshop.data}</span></p>
+        <a class="botao botao-escuro" href={links.workshop} rel="noopener">Fazer inscrição</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
+<script>
+  import '../scripts/movimento';
+  // Formulário de visita: monta a mensagem e abre o WhatsApp.
+  const form = document.getElementById('form-visita') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const aviso = form.querySelector('.form-aviso')!;
+    const faltando = ['nome', 'telefone'].filter((k) => !String(d.get(k) || '').trim());
+    form.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
+    if (faltando.length) {
+      faltando.forEach((k) => form.querySelector(`[name=${k}]`)!.setAttribute('aria-invalid', 'true'));
+      aviso.textContent = 'Preencha nome e telefone para a equipe entrar em contato.';
+      (form.querySelector(`[name=${faltando[0]}]`) as HTMLInputElement).focus();
+      return;
+    }
+    const msg = [
+      'Olá! Quero visitar o Polo Florestal do IBF.',
+      `Nome: ${d.get('nome')}`,
+      `Telefone: ${d.get('telefone')}`,
+      d.get('cidade') && `Cidade: ${d.get('cidade')}`,
+      `Interesse: ${d.get('interesse')}`,
+      d.get('quando') && `Quando: ${d.get('quando')}`,
+    ].filter(Boolean).join('\n');
+    window.open(`https://api.whatsapp.com/send?phone=5511985320039&text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    aviso.textContent = 'Abrimos o WhatsApp com sua mensagem pronta. É só enviar.';
+  });
+</script>
+
 <style>
-  .heroi {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-    padding-block: clamp(3rem, 7vw, 6rem);
-  }
-  .heroi h1 { max-width: 12ch; color: var(--copa); }
-  .heroi .lead { max-width: 34ch; }
-  .fatos { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin: 3rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
-  .fatos dt { font-size: 0.85rem; order: 2; }
-  .fatos div { display: flex; flex-direction: column; }
-  .fatos dd { margin: 0; font-family: var(--serif); font-size: var(--t-3); color: var(--cerne); line-height: 1.1; }
+  /* Seções com vídeo de fundo: conteúdo acima do fundo */
+  .heroi > :not(.fundo), .historia > :not(.fundo), .visita > :not(.fundo) { position: relative; z-index: 1; }
+
+  /* 1. Topo */
+  .heroi { min-height: 100svh; display: flex; align-items: flex-end; position: relative; overflow: hidden; padding-block: calc(var(--topo) + 3rem) 3.5rem; }
+  .heroi-titulo { max-width: 9ch; margin-bottom: 0.25em; }
+  .heroi-texto { max-width: 40ch; }
+  .heroi-acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 3.5rem; }
+  .contadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--linha-clara); }
+  .contadores div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; }
+  .contadores dt { font-size: 0.85rem; max-width: 22ch; }
+  .contadores dd { margin: 0; font: 700 clamp(2.2rem, 4vw, 3.4rem)/1 var(--titulo); color: var(--lima); min-height: 1em; }
+  .contadores dd .av { font-size: 0.9rem; color: var(--creme); }
+  @media (max-width: 760px) { .contadores { grid-template-columns: 1fr 1fr; } }
+
+  /* 2. Portas */
+  .portas { background: var(--escuro); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .portas-grade { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha-clara); border: 1px solid var(--linha-clara); border-radius: 14px; overflow: hidden; }
+  .porta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem 1.75rem 4.5rem; background: var(--escuro); color: var(--creme); text-decoration: none; transition: background-color 0.35s; }
+  .porta-titulo { font: 700 clamp(1.6rem, 2.4vw, 2.1rem)/1 var(--titulo); text-transform: uppercase; max-width: 16ch; }
+  .porta-texto { font-size: 0.92rem; opacity: 0.8; }
+  .porta-seta { position: absolute; left: 1.75rem; bottom: 1.5rem; width: 2.25rem; height: 2.25rem; fill: none; stroke: var(--lima); stroke-width: 2; transition: transform 0.35s; }
+  .porta:hover, .porta:focus-visible { background: var(--escuro-2); }
+  .porta:hover .porta-seta { transform: translateX(0.6rem); }
+  @media (max-width: 860px) { .portas-grade { grid-template-columns: 1fr; } .porta { padding-bottom: 4rem; } }
+
+  /* 3. Institucional */
+  .inst-abertura { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  .inst-abertura h2 { max-width: 11ch; margin: 0; }
+  .inst-historia p:last-child { margin: 0; }
+  .declaracoes { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; margin-top: clamp(4rem, 8vw, 7rem); border-top: 2px solid var(--escuro); }
+  .declaracao { padding: 1.75rem 2rem 0 0; }
+  .declaracao + .declaracao { padding-left: 2rem; border-left: 1px solid var(--linha); }
+  .declaracao h3 { font-size: 1.05rem; letter-spacing: 0.04em; color: var(--cinza); margin-bottom: 1rem; }
+  .declaracao p { margin: 0; }
+  .proposito p { font: 700 clamp(2rem, 3.6vw, 3rem)/0.98 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+  .faixa { height: clamp(22rem, 70vh, 40rem); position: relative; overflow: hidden; }
+  .valores { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; }
+  .valores-titulo { font-size: var(--t-h2); margin: 0; }
+  .valores ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .valor { display: grid; gap: 0.3rem; padding: 1.25rem 0; border-top: 1px solid var(--linha); }
+  .valor strong { font: 700 1.6rem/1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+  .unidades { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; font-size: 0.9rem; }
+  .unidades strong { color: var(--escuro); margin-right: 0.35rem; }
   @media (max-width: 860px) {
-    .heroi { grid-template-columns: 1fr; }
+    .inst-abertura, .declaracoes, .valores { grid-template-columns: 1fr; }
+    .declaracao + .declaracao { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); margin-top: 1.75rem; }
+    .valores ul { grid-template-columns: 1fr; }
   }
 
-  .etapas { list-style: none; padding: 0; margin: 3rem 0 0; }
-  .etapas li { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--linha); }
-  .etapas li:last-child { border-bottom: 1px solid var(--linha); }
-  .etapas-cab { font-size: 0.85rem; font-weight: 600; padding-block: 0 0.75rem !important; border-top: 0 !important; }
-  .etapas h3 { margin: 0; display: flex; gap: 0.9rem; align-items: baseline; }
-  .etapas p { margin: 0; }
-  .num { font-family: var(--serif); color: var(--cerne); font-size: var(--t-2); line-height: 1; min-width: 1.2ch; }
-  .rotulo-mobile { display: none; font-weight: 600; }
-  @media (max-width: 760px) {
-    .etapas li { grid-template-columns: 1fr; gap: 0.5rem; }
-    .etapas-cab { display: none !important; }
-    .rotulo-mobile { display: inline; }
+  /* 4. História */
+  .historia { overflow: hidden; position: relative; }
+  .historia-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--topo) + 2rem) 3rem; }
+  .historia-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; }
+  .historia-cab p { opacity: 0.85; }
+  .historia-trilho { position: relative; margin-top: 2rem; }
+  .historia-faixa { list-style: none; margin: 0; padding: 0 0 0 max(1.25rem, calc((100vw - var(--largura)) / 2)); display: flex; gap: clamp(2rem, 4vw, 4rem); width: max-content; }
+  .marco { width: clamp(16rem, 26vw, 22rem); padding-top: 2.75rem; position: relative; }
+  .marco::before { content: ''; position: absolute; top: 0.45rem; left: 0; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--escuro); border: 2px solid var(--lima); z-index: 1; }
+  .marco-ano { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font: 700 clamp(3.5rem, 7vw, 6rem)/0.9 var(--titulo); color: var(--lima); min-height: 0.9em; margin-bottom: 1rem; }
+  .marco-ano .av { font-size: 0.85rem; color: var(--creme); }
+  .marco h3 { font-size: 1.6rem; }
+  .marco p { font-size: 0.95rem; opacity: 0.9; }
+  .historia-linha { position: absolute; top: 0.85rem; left: 0; right: 0; height: 1px; background: var(--linha-clara); }
+  .historia-linha span { display: block; height: 100%; background: var(--lima); transform-origin: 0 50%; transform: scaleX(0); }
+  :global(.sem-pin) .historia-faixa { flex-direction: column; width: auto; padding-inline: 1.25rem; gap: 0; }
+  :global(.sem-pin) .marco { width: auto; max-width: 36rem; padding: 0 0 2.5rem 2rem; border-left: 1px solid var(--linha-clara); margin-left: 0.45rem; }
+  :global(.sem-pin) .marco::before { left: -0.5rem; top: 0.6rem; }
+  :global(.sem-pin) .historia-linha { display: none; }
+
+  /* 5. Produção */
+  .producao { background: var(--branco); }
+  .producao-pin { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--topo) + 2rem) 2rem; }
+  .producao-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .producao-texto h2 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 13ch; }
+  .etapas { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .etapa { padding: 1rem 0; border-top: 1px solid var(--linha); transition: opacity 0.4s; }
+  .etapa h3 { display: flex; align-items: baseline; gap: 0.85rem; font-size: 1.7rem; margin: 0; }
+  .etapa-num { font-size: 1rem; color: var(--lima); min-width: 1ch; }
+  .etapa p { margin: 0.5rem 0 0 1.85rem; font-size: 0.95rem; }
+  :global(.pin-ativo) .etapa { opacity: 0.3; }
+  :global(.pin-ativo) .etapa.atual { opacity: 1; }
+  .producao-visual { position: relative; }
+  .tronco-camada { will-change: transform; }
+  .tronco-ano { position: absolute; right: 0; bottom: -0.5rem; margin: 0; font: 700 1.1rem/1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+  .tronco-ano span { font-size: 3rem; color: var(--escuro); }
+  .producao-pe { padding-block: 2rem clamp(5rem, 10vw, 8rem); display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: end; }
+  .producao-divisao { margin: 0; color: var(--escuro); }
+  .contadores-claros { grid-template-columns: repeat(3, 1fr); border-top-color: var(--linha); }
+  .contadores-claros dd { color: var(--escuro); }
+  .contadores-claros dd .av { color: var(--cinza); }
+  @media (max-width: 860px) {
+    .producao-grade, .producao-pe { grid-template-columns: 1fr; }
+    .producao-visual { max-width: 26rem; }
+    .contadores-claros { grid-template-columns: 1fr; }
   }
 
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
-  @media (max-width: 860px) { .duas { grid-template-columns: 1fr; } }
+  /* 6. Mercado */
+  .mercado-cab { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: end; }
+  .mercado-cab h2 { margin: 0; max-width: 14ch; }
+  .mercado-mapa { margin-top: 3rem; position: relative; }
+  .legenda { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; font-size: 0.85rem; }
+  .legenda li { display: flex; align-items: center; gap: 0.5rem; }
+  .leg-produtor::before, .leg-consumidor::before { content: ''; width: 0.9rem; height: 0.9rem; border-radius: 3px; background: var(--lima); }
+  .leg-consumidor::before { background: var(--creme); }
+  .leg-arco::before { content: ''; width: 1.4rem; height: 2px; background: var(--lima); }
+  .mercado-grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(4rem, 8vw, 6rem); }
+  .mercado-grade h3 { font-size: 1.8rem; }
+  .tabela-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--linha-clara); white-space: nowrap; }
+  th { font-weight: 700; color: var(--lima); font-size: 0.8rem; }
+  .nota { font-size: 0.82rem; opacity: 0.75; margin: 1rem 0 1.5rem; }
+  .cenario { list-style: none; padding: 0; margin: 0; }
+  .cenario li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--linha-clara); font-size: 0.92rem; }
+  .cenario strong { font: 700 1.9rem/1 var(--titulo); color: var(--lima); }
+  .mercado-grade > *, .mercado-cab > *, .visita-grade > *, .producao-grade > * { min-width: 0; }
+  @media (max-width: 860px) { .mercado-cab, .mercado-grade { grid-template-columns: 1fr; } .cenario li { grid-template-columns: 6.5rem 1fr; } }
 
+  /* 7. Negócios */
+  .negocios h2 { max-width: 12ch; }
+  .negocios-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .negocio { display: flex; flex-direction: column; background: var(--branco); border-radius: 14px; padding: 2rem 1.75rem; scroll-margin-top: calc(var(--topo) + 1rem); border-top: 4px solid var(--lima); }
+  .negocio h3 { font-size: 1.9rem; }
+  .negocio .botao { margin-top: auto; align-self: flex-start; }
+  .verificar-titulo { font-weight: 700; font-size: 0.85rem; color: var(--escuro); margin: 0.75rem 0 0.25rem; }
+  .verificar { list-style: none; padding: 0; margin: 0 0 1.75rem; font-size: 0.92rem; }
+  .verificar li { padding: 0.55rem 0 0.55rem 1.6rem; border-bottom: 1px solid var(--linha); position: relative; }
+  .verificar li::before { content: ''; position: absolute; left: 0.1rem; top: 0.95rem; width: 0.8rem; height: 0.45rem; border-left: 2px solid var(--lima); border-bottom: 2px solid var(--lima); transform: rotate(-45deg); }
+  .negocios-polo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--escuro); color: var(--creme); border-radius: 14px; }
+  .negocios-polo p { margin: 0; font-weight: 500; }
+  @media (max-width: 960px) { .negocios-grade { grid-template-columns: 1fr; } }
+
+  /* 8. Visita */
+  .visita { position: relative; overflow: hidden; }
+  .visita-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  .visita a { color: var(--lima); }
+  .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; align-content: start; background: rgba(12, 55, 51, 0.72); backdrop-filter: blur(10px); padding: 2rem; border-radius: 14px; }
+  .formulario label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; }
+  .formulario .largo { grid-column: 1 / -1; }
+  .formulario input, .formulario select { font: 400 1rem var(--texto); color: var(--creme); background: transparent; border: 0; border-bottom: 1.5px solid var(--linha-clara); padding: 0.65rem 0; border-radius: 0; }
+  .formulario select option { color: var(--escuro); }
+  .formulario input:focus, .formulario select:focus { outline: none; border-bottom-color: var(--lima); }
+  .formulario input[aria-invalid='true'] { border-bottom-color: #e8a87c; }
+  .formulario .botao { grid-column: 1 / -1; justify-self: start; margin-top: 1rem; }
+  .form-aviso { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; min-height: 1.5em; }
+  @media (max-width: 860px) { .visita-grade { grid-template-columns: 1fr; } .formulario { grid-template-columns: 1fr; padding: 1.5rem; } }
+
+  /* 9. Workshop */
+  .workshop { padding-block: clamp(4rem, 8vw, 6rem); }
+  .workshop-grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: end; }
+  .workshop h2 { margin-bottom: 0.3em; }
+  .workshop-acao { justify-self: end; display: grid; gap: 1rem; justify-items: start; }
+  .workshop-data { margin: 0; font-weight: 500; }
+  @media (max-width: 760px) { .workshop-grade { grid-template-columns: 1fr; } .workshop-acao { justify-self: start; } }
 </style>
