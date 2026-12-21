@@ -21,6 +21,10 @@ npm run build    # gera o site final em dist/
 | Cabeçalho e rodapé | `src/layouts/Base.astro` |
 | Ilustração dos anéis do tronco (página inicial) | `src/components/Aneis.astro` |
 
+## Copy
+
+Toda a copy segue `docs/diretriz-comunicacao.md`: abordagem patrimonial e empresarial, sem promessas de rentabilidade.
+
 ## Páginas
 
 - `/` início

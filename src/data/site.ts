@@ -40,24 +40,24 @@ export const menu = [
 
 export const etapas = [
   {
-    titulo: 'Escolha da terra',
-    ibf: 'O IBF faz a análise técnica e jurídica da área.',
-    voce: 'Você compra a terra, com matrícula individual no seu nome.',
+    titulo: 'Aquisição da propriedade',
+    ibf: 'O IBF disponibiliza a área, faz a due diligence e transfere a titularidade.',
+    voce: 'A terra passa para o seu nome, com matrícula individual e documentação correspondente.',
   },
   {
-    titulo: 'Plantio da floresta',
-    ibf: 'O IBF prepara o solo, planta e cuida das operações.',
-    voce: 'Você contrata a implantação da sua floresta.',
+    titulo: 'Implantação da floresta',
+    ibf: 'O IBF executa preparo do solo, plantio e todas as etapas de implantação.',
+    voce: 'A operação florestal é contratada com o IBF, em condições definidas em contrato.',
   },
   {
-    titulo: 'Gestão e acompanhamento',
-    ibf: 'O IBF administra manejo, cadastros e contabilidade.',
-    voce: 'Você acompanha tudo pelo app Florestas com Propósito e por relatórios anuais.',
+    titulo: 'Manutenção e manejo',
+    ibf: 'Engenheiros florestais conduzem manutenção, acompanhamento técnico, manejo e desbastes.',
+    voce: 'Você acompanha a operação pelo aplicativo Florestas com Propósito e por relatórios anuais.',
   },
   {
-    titulo: 'Venda da madeira',
-    ibf: 'O IBF busca compradores no Brasil e no exterior.',
-    voce: 'Você decide quando vender: a madeira ou a floresta em pé, com a terra.',
+    titulo: 'Comercialização da madeira',
+    ibf: 'O IBF conduz a madeira à comercialização, conforme o planejamento da operação.',
+    voce: 'A propriedade, terra e floresta, segue sua e pode ser vendida a qualquer momento.',
   },
 ];
 
@@ -109,4 +109,4 @@ export const faq = [
 ];
 
 export const aviso =
-  'Rentabilidades citadas são projeções, não garantias. Florestas são ativos de longo prazo, sujeitos a riscos climáticos, de mercado e de preço da madeira.';
+  'A produção florestal é uma atividade de longo prazo, sujeita a variações climáticas, de mercado e de preço da madeira.';
