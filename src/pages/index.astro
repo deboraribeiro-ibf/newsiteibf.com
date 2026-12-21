@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Aneis from '../components/Aneis.astro';
 import Contato from '../components/Contato.astro';
-import { etapas, faq, contato, aviso } from '../data/site';
+import { etapas, faq, contato } from '../data/site';
 import { u } from '../lib/url';
 ---
 <Base>
@@ -11,13 +11,12 @@ import { u } from '../lib/url';
       <h1>Uma floresta de mogno africano no seu nome</h1>
       <p class="lead">A terra e as árvores são suas, com matrícula individual. O IBF planta, cuida da floresta e ajuda a vender a madeira ao fim do ciclo de 18 anos.</p>
       <div class="acoes">
-        <a class="botao" href={u('/projeto-pompeu')}>Conhecer o Projeto Pompéu</a>
-        <a class="botao botao-secundario" href={contato.whatsapp} rel="noopener" target="_blank">Conversar no WhatsApp</a>
+        <a class="botao" href={contato.whatsapp} rel="noopener" target="_blank">Conversar no WhatsApp</a>
+        <a class="botao botao-secundario" href="#como-funciona">Entender como funciona</a>
       </div>
       <dl class="fatos">
         <div><dt>Desde</dt><dd>2006</dd></div>
-        <div><dt>Plantados em Pompéu (MG)</dt><dd>4,4 mil ha</dd></div>
-        <div><dt>TIR estimada do projeto*</dt><dd>20% a.a.</dd></div>
+        <div><dt>Ciclo até o corte final</dt><dd>18 anos</dd></div>
       </dl>
     </div>
     <Aneis />
@@ -37,25 +36,6 @@ import { u } from '../lib/url';
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="secao escura">
-    <div class="largura duas">
-      <div>
-        <h2>Projeto Pompéu, Minas Gerais</h2>
-        <p class="lead">Lotes na Fazenda Nova Alemanha, a 30 km de Pompéu. Terreno plano, reserva legal averbada e escritura individual.</p>
-        <p>Minas Gerais responde por cerca de um terço do valor da produção de florestas plantadas do país. O projeto foi destaque no Valor Econômico e no Globo Rural.</p>
-        <div class="acoes">
-          <a class="botao" href={u('/projeto-pompeu')}>Ver lotes e condições</a>
-        </div>
-      </div>
-      <ul class="lotes-resumo">
-        <li><strong>7,2 ha</strong> 6 ha plantáveis</li>
-        <li><strong>14,4 ha</strong> 12 ha plantáveis</li>
-        <li><strong>21,6 ha</strong> 18 ha plantáveis</li>
-        <li class="cond">50% de entrada e saldo em 18 parcelas</li>
-      </ul>
     </div>
   </section>
 
@@ -80,7 +60,6 @@ import { u } from '../lib/url';
 
   <Contato />
 
-  <div class="largura"><p class="nota" style="padding-block:1.5rem 0">* {aviso}</p></div>
 </Base>
 
 <style>
@@ -118,8 +97,4 @@ import { u } from '../lib/url';
   .duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
   @media (max-width: 860px) { .duas { grid-template-columns: 1fr; } }
 
-  .lotes-resumo { list-style: none; padding: 0; margin: 0; }
-  .lotes-resumo li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid color-mix(in oklab, var(--papel) 22%, transparent); }
-  .lotes-resumo strong { font-family: var(--serif); font-weight: 400; font-size: var(--t-3); color: var(--alburno); }
-  .lotes-resumo .cond { border: 0; font-size: 0.92rem; justify-content: flex-start; }
 </style>

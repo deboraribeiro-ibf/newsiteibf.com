@@ -33,7 +33,6 @@ export const redes = [
 
 export const menu = [
   { label: 'Como funciona', href: '/#como-funciona' },
-  { label: 'Projeto Pompéu', href: '/projeto-pompeu' },
   { label: 'O mogno africano', href: '/mogno-africano' },
   { label: 'Quem somos', href: '/quem-somos' },
   { label: 'Dúvidas', href: '/perguntas-frequentes' },
@@ -60,12 +59,6 @@ export const etapas = [
     ibf: 'O IBF busca compradores no Brasil e no exterior.',
     voce: 'Você decide quando vender: a madeira ou a floresta em pé, com a terra.',
   },
-];
-
-export const lotes = [
-  { hectares: '7,2 ha', plantavel: '6 ha', avista: 'R$ 179.965,80', tabela: 'R$ 199.962,00' },
-  { hectares: '14,4 ha', plantavel: '12 ha', avista: 'R$ 359.931,60', tabela: 'R$ 399.924,00' },
-  { hectares: '21,6 ha', plantavel: '18 ha', avista: 'R$ 539.897,40', tabela: 'R$ 599.886,00' },
 ];
 
 export const faq = [

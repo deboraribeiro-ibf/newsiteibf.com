@@ -15,7 +15,7 @@ npm run build    # gera o site final em dist/
 | O quê | Arquivo |
 |---|---|
 | Telefone, e-mail, endereços, WhatsApp, redes, menu | `src/data/site.ts` |
-| Etapas de "Como funciona", lotes de Pompéu, perguntas frequentes, aviso de risco | `src/data/site.ts` |
+| Etapas de "Como funciona", perguntas frequentes, aviso de risco | `src/data/site.ts` |
 | Páginas | `src/pages/*.astro` |
 | Cores, fontes e estilos gerais | `src/styles/global.css` |
 | Cabeçalho e rodapé | `src/layouts/Base.astro` |
@@ -24,7 +24,6 @@ npm run build    # gera o site final em dist/
 ## Páginas
 
 - `/` início
-- `/projeto-pompeu` lotes e condições
 - `/mogno-africano` a espécie e o mercado
 - `/quem-somos` história, atuação e unidades
 - `/perguntas-frequentes`
@@ -40,7 +39,7 @@ npm run build    # gera o site final em dist/
 
 - [ ] Trocar a marca tipográfica "IBF" pelo logo oficial (colocar o arquivo em `public/` e usar em `src/layouts/Base.astro`).
 - [ ] Inserir o texto oficial da política de privacidade (LGPD).
-- [ ] Conferir valores dos lotes e números de rentabilidade antes de publicar.
+- [ ] Reescrever a copy da página inicial dobra a dobra, a partir do texto atual do site.
 - [ ] Fotos reais das florestas e da fazenda.
 - [ ] Decidir se blog, vídeos e podcasts migram para cá ou continuam fora.
 
