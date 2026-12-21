@@ -5,7 +5,8 @@
 export const AV = '[A VALIDAR]';
 export const AC = '[A CONFIRMAR]';
 
-const anosDeHistoria = new Date().getFullYear() - 1948;
+// Número oficial: anos desde a fundação do IBF (2006). A origem familiar de 1948 fica no institucional e na linha do tempo.
+const anosDeOperacao = new Date().getFullYear() - 2006;
 
 // 1. Topo
 export const heroi = {
@@ -16,7 +17,7 @@ export const heroi = {
     { valor: AV, rotulo: 'proprietários com terra no IBF' },
     { valor: AV, rotulo: 'hectares de mogno africano plantados' },
     { valor: AV, rotulo: 'árvores plantadas' },
-    { valor: anosDeHistoria, rotulo: 'anos de história familiar com florestas' },
+    { valor: anosDeOperacao, rotulo: 'anos de operação florestal, desde 2006' },
   ],
 };
 
