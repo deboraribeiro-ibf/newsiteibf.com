@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Contato from '../components/Contato.astro';
+const linha = [
+  { ano: '1948', texto: 'Juan Martinez Garcia e Edith Aquino Garcia, imigrantes espanhóis, chegam à Fazenda Granada, em Herculândia (SP), e começam a cultivar plantas ornamentais da Mata Atlântica.' },
+  { ano: '1989', texto: 'Higino Aquino, filho do casal, começa a recuperar uma antiga cascalheira degradada em Apucarana (PR), com espécies pioneiras e mucuna.' },
+  { ano: '2006', texto: 'Depois de anos de pesquisa em biomas brasileiros e na América Latina, os irmãos Aquino fundam o Instituto Brasileiro de Florestas.' },
+  { ano: 'Hoje', texto: 'O IBF conduz um projeto de mogno africano em larga escala em Pompéu (MG), gerido junto com produtores e profissionais do setor.' },
+];
+const unidades = [
+  { cidade: 'Londrina (PR)', papel: 'Sede administrativa' },
+  { cidade: 'Curitiba (PR)', papel: 'Unidade de tecnologia' },
+  { cidade: 'Apucarana (PR)', papel: 'Loja de mudas Click Mudas' },
+  { cidade: 'Pompéu (MG)', papel: 'Unidade de reflorestamento' },
+];
+---
+<Base title="Quem somos" description="A história do IBF, da família Aquino ao projeto de mogno africano em Pompéu (MG).">
+  <header class="cabecalho largura">
+    <h1>Três gerações plantando árvores</h1>
+    <p class="lead">O IBF nasceu de uma família que trabalha com florestas desde 1948. Nossa missão é conservar florestas nativas e formar florestas nobres para fins comerciais.</p>
+  </header>
+
+  <section class="secao">
+    <div class="largura">
+      <h2>Nossa história</h2>
+      <ol class="linha">
+        {linha.map((l) => <li><span class="ano">{l.ano}</span><p>{l.texto}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="largura duas">
+      <div>
+        <h2>O que fazemos</h2>
+        <ul class="lista">
+          <li>Implantação e gestão de florestas de mogno africano para produtores</li>
+          <li>Restauração de áreas de preservação permanente com espécies nativas, com geração de trabalho e renda</li>
+          <li>Captura de carbono e monitoramento florestal para pessoas e empresas</li>
+          <li>Capacitação de gestores florestais, incluindo o Workshop Mogno Africano</li>
+          <li>Venda de mudas pela loja Click Mudas</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Onde estamos</h2>
+        <ul class="lista">
+          {unidades.map((u) => <li><strong>{u.cidade}</strong><br />{u.papel}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="largura">
+      <h2>Visão e valores</h2>
+      <p class="lead">Queremos ser referência, no Brasil e fora dele, em florestas nobres plantadas e nativas.</p>
+      <p>Trabalhamos com respeito ao meio ambiente, responsabilidade socioambiental, ética e transparência, rigor científico e eficiência.</p>
+    </div>
+  </section>
+
+  <Contato />
+</Base>
+
+<style>
+  .linha { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .linha li { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--linha); }
+  .linha .ano { font-family: var(--serif); font-size: var(--t-2); color: var(--cerne); line-height: 1.1; }
+  .linha p { margin: 0; }
+  @media (max-width: 600px) { .linha li { grid-template-columns: 1fr; gap: 0.3rem; } }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  @media (max-width: 860px) { .duas { grid-template-columns: 1fr; } }
+  .lista { padding: 0; list-style: none; margin: 0; border-top: 1px solid var(--linha); }
+  .lista li { padding: 0.85rem 0; border-bottom: 1px solid var(--linha); }
+</style>

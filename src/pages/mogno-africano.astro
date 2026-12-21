@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Contato from '../components/Contato.astro';
+---
+<Base title="O mogno africano" description="O que é o mogno africano, por que sua madeira tem alto valor e para onde ela vai.">
+  <header class="cabecalho largura">
+    <h1>O mogno africano</h1>
+    <p class="lead">Uma árvore exótica da família das meliáceas, de crescimento rápido, que produz madeira nobre com mercado no Brasil e no exterior.</p>
+  </header>
+
+  <section class="secao">
+    <div class="largura duas">
+      <div>
+        <h2>Por que essa madeira vale tanto</h2>
+        <p>A madeira do mogno africano reúne beleza, durabilidade e facilidade de manejo. Por isso tem alto valor agregado e é usada onde a aparência e a resistência importam.</p>
+        <p>Cresce mais rápido que outras espécies de madeira nobre, o que permite um ciclo comercial de cerca de 18 anos até o corte final.</p>
+      </div>
+      <div>
+        <h2>Onde ela é usada</h2>
+        <ul class="usos">
+          <li>Móveis de alto padrão</li>
+          <li>Indústria naval</li>
+          <li>Construção civil</li>
+          <li>Laminados</li>
+          <li>Ornamentação de luxo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="largura">
+      <h2>Para quem o IBF vende</h2>
+      <p>Os principais compradores são importadores da Europa e da América do Norte. O destino de cada lote de madeira depende da localização e do tamanho do projeto. As projeções do setor indicam que a demanda por essa madeira deve quadruplicar, chegando a 21 milhões de m³ por ano.</p>
+    </div>
+  </section>
+
+  <Contato />
+</Base>
+
+<style>
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  @media (max-width: 860px) { .duas { grid-template-columns: 1fr; } }
+  .usos { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linha); }
+  .usos li { padding: 0.8rem 0; border-bottom: 1px solid var(--linha); font-family: var(--serif); font-size: var(--t-1); }
+</style>

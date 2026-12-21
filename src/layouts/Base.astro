@@ -1,0 +1,88 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { menu, contato, redes } from '../data/site';
+import { u } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Seja dono de uma floresta de mogno africano: a terra e as árvores no seu nome, com plantio e gestão feitos pelo IBF.',
+} = Astro.props;
+const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : 'IBF Instituto Brasileiro de Florestas | Mogno africano';
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#17331f" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="largura topo-linha">
+        <a href={u('/')} class="marca" aria-label="IBF, página inicial">
+          <span class="marca-sigla">IBF</span>
+          <span class="marca-nome">Instituto Brasileiro<br />de Florestas</span>
+        </a>
+        <details class="menu-mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Principal (celular)">
+            {menu.map((m) => <a href={u(m.href)}>{m.label}</a>)}
+            <a href={u('/contato')}>Fale com a equipe</a>
+          </nav>
+        </details>
+        <nav class="menu" aria-label="Principal">
+          {menu.map((m) => (
+            <a href={u(m.href)} aria-current={path.replace(/\/$/, '').endsWith(m.href) ? 'page' : undefined}>{m.label}</a>
+          ))}
+        </nav>
+        <a href={u('/contato')} class="botao botao-pequeno">Fale com a equipe</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="largura rodape-grade">
+        <div>
+          <p class="rodape-marca">IBF</p>
+          <p>Florestas de mogno africano desde 2006.</p>
+          <p><a href={contato.telefoneHref}>{contato.telefone}</a><br /><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+        </div>
+        {contato.enderecos.map((e) => (
+          <address>
+            <strong>{e.cidade}</strong>
+            <span class="papel">{e.papel}</span>
+            {e.linhas.map((l) => <span>{l}</span>)}
+          </address>
+        ))}
+        <div>
+          <strong>Acompanhe</strong>
+          <ul class="redes">
+            {redes.map((r) => <li><a href={r.href} rel="noopener" target="_blank">{r.nome}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="largura rodape-legal">
+        <span>{contato.razaoSocial}, CNPJ {contato.cnpj}</span>
+        <a href={u('/politica-de-privacidade')}>Política de privacidade</a>
+      </div>
+    </footer>
+  </body>
+</html>

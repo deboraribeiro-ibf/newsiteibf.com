@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { contato } from '../data/site';
+---
+<Base title="Contato" description="Fale com a equipe do IBF por WhatsApp, telefone ou e-mail.">
+  <header class="cabecalho largura">
+    <h1>Fale com a equipe</h1>
+    <p class="lead">Peça uma simulação, tire dúvidas ou agende uma visita à fazenda em Pompéu.</p>
+    <div class="acoes"><a class="botao" href={contato.whatsapp} rel="noopener" target="_blank">Conversar no WhatsApp</a></div>
+  </header>
+  <section class="secao">
+    <div class="largura canais">
+      <div><h2>Telefone</h2><p><a href={contato.telefoneHref}>{contato.telefone}</a></p></div>
+      <div><h2>E-mail</h2><p><a href={`mailto:${contato.email}`}>{contato.email}</a></p></div>
+      {contato.enderecos.map((e) => (
+        <div><h2>{e.cidade}</h2><address>{e.papel}<br />{e.linhas.map((l) => <>{l}<br /></>)}</address></div>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .canais { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; }
+  .canais h2 { font-size: var(--t-1); }
+  .canais address { font-style: normal; }
+  .canais > div { border-top: 2px solid var(--cerne); padding-top: 1rem; }
+</style>

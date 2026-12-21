@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Contato from '../components/Contato.astro';
+import { faq, aviso } from '../data/site';
+---
+<Base title="Perguntas frequentes" description="Respostas sobre propriedade da terra, custos, colheita, venda da madeira e acompanhamento da sua floresta.">
+  <header class="cabecalho largura">
+    <h1>Perguntas frequentes</h1>
+    <p class="lead">O que os futuros produtores mais perguntam antes de plantar com o IBF.</p>
+  </header>
+  <section class="secao" style="padding-top:0">
+    <div class="largura">
+      <div class="perguntas">
+        {faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}
+      </div>
+      <p class="nota" style="margin-top:2rem">{aviso}</p>
+    </div>
+  </section>
+  <Contato />
+</Base>

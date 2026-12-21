@@ -1,0 +1,29 @@
+---
+import { contato } from '../data/site';
+---
+<section class="secao escura contato-bloco" id="contato">
+  <div class="largura contato-grade">
+    <div>
+      <h2>Converse com a equipe do IBF</h2>
+      <p class="lead">Tire suas dúvidas, peça uma simulação para o seu caso ou agende uma visita à fazenda.</p>
+    </div>
+    <ul class="canais">
+      <li><a class="botao" href={contato.whatsapp} rel="noopener" target="_blank">Conversar no WhatsApp</a></li>
+      <li><span>Telefone</span><a href={contato.telefoneHref}>{contato.telefone}</a></li>
+      <li><span>E-mail</span><a href={`mailto:${contato.email}`}>{contato.email}</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contato-bloco { background: var(--cerne); }
+  .contato-bloco .botao { background: var(--papel); color: var(--cerne); border-color: var(--papel); }
+  .contato-bloco .botao:hover { background: var(--alburno); }
+  .contato-grade { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .canais { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .canais li { display: flex; flex-direction: column; }
+  .canais span { font-size: 0.85rem; opacity: 0.8; }
+  .canais a:not(.botao) { font-family: var(--serif); font-size: var(--t-1); text-decoration: none; }
+  .canais .botao { align-self: flex-start; }
+  @media (max-width: 760px) { .contato-grade { grid-template-columns: 1fr; } }
+</style>
