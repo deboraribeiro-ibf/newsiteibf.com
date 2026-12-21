@@ -1,0 +1,12 @@
+# Netlify: conecte o repositório e o resto vem daqui.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Bloqueia copiadores de site e robôs de IA no servidor, antes de entregar a página.
+[[edge_functions]]
+  path = "/*"
+  function = "bloqueio"

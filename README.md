@@ -67,5 +67,7 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 
 ## Publicação
 
+Para publicar com o repositório privado (Cloudflare Pages ou Netlify), veja `PUBLICAR.md`.
+
 `.github/workflows/deploy.yml` publica no GitHub Pages a cada push na `main`
 (ative em Settings > Pages > Source: GitHub Actions). Com domínio próprio, remova `BASE_PATH` do workflow.
