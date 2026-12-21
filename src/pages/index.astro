@@ -245,7 +245,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   </section>
 
   <!-- 9. WORKSHOP -->
-  <section class="secao workshop">
+  <section class="secao workshop vermelha">
     <div class="largura workshop-grade">
       <div>
         <h2>{workshop.titulo}</h2>
@@ -303,13 +303,13 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .contadores div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; }
   .contadores dt { font-size: 0.85rem; max-width: 22ch; }
   .contadores dd { margin: 0; font: 700 clamp(2.2rem, 4vw, 3.4rem)/1 var(--titulo); color: var(--lima); min-height: 1em; }
-  .contadores dd .av { font-size: 0.9rem; color: var(--creme); }
+  .contadores dd .av { font-size: 0.9rem; color: var(--branco); }
   @media (max-width: 760px) { .contadores { grid-template-columns: 1fr 1fr; } }
 
   /* 2. Portas */
   .portas { background: var(--escuro); padding: 0 0 clamp(3rem, 6vw, 5rem); }
   .portas-grade { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha-clara); border: 1px solid var(--linha-clara); border-radius: 14px; overflow: hidden; }
-  .porta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem 1.75rem 4.5rem; background: var(--escuro); color: var(--creme); text-decoration: none; transition: background-color 0.35s; }
+  .porta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem 1.75rem 4.5rem; background: var(--escuro); color: var(--branco); text-decoration: none; transition: background-color 0.35s; }
   .porta-titulo { font: 700 clamp(1.6rem, 2.4vw, 2.1rem)/1 var(--titulo); text-transform: uppercase; max-width: 16ch; }
   .porta-texto { font-size: 0.92rem; opacity: 0.8; }
   .porta-seta { position: absolute; left: 1.75rem; bottom: 1.5rem; width: 2.25rem; height: 2.25rem; fill: none; stroke: var(--lima); stroke-width: 2; transition: transform 0.35s; }
@@ -321,12 +321,12 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .inst-abertura { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
   .inst-abertura h2 { max-width: 11ch; margin: 0; }
   .inst-historia p:last-child { margin: 0; }
-  .declaracoes { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; margin-top: clamp(4rem, 8vw, 7rem); border-top: 2px solid var(--escuro); }
+  .declaracoes { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; margin-top: clamp(4rem, 8vw, 7rem); border-top: 2px solid var(--vermelho); }
   .declaracao { padding: 1.75rem 2rem 0 0; }
   .declaracao + .declaracao { padding-left: 2rem; border-left: 1px solid var(--linha); }
   .declaracao h3 { font-size: 1.05rem; letter-spacing: 0.04em; color: var(--cinza); margin-bottom: 1rem; }
   .declaracao p { margin: 0; }
-  .proposito p { font: 700 clamp(2rem, 3.6vw, 3rem)/0.98 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+  .proposito p { font: 700 clamp(2rem, 3.6vw, 3rem)/0.98 var(--titulo); text-transform: uppercase; color: var(--vermelho); }
   .faixa { height: clamp(22rem, 70vh, 40rem); position: relative; overflow: hidden; }
   .valores { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; }
   .valores-titulo { font-size: var(--t-h2); margin: 0; }
@@ -351,7 +351,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .marco { width: clamp(16rem, 26vw, 22rem); padding-top: 2.75rem; position: relative; }
   .marco::before { content: ''; position: absolute; top: 0.45rem; left: 0; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--escuro); border: 2px solid var(--lima); z-index: 1; }
   .marco-ano { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font: 700 clamp(3.5rem, 7vw, 6rem)/0.9 var(--titulo); color: var(--lima); min-height: 0.9em; margin-bottom: 1rem; }
-  .marco-ano .av { font-size: 0.85rem; color: var(--creme); }
+  .marco-ano .av { font-size: 0.85rem; color: var(--branco); }
   .marco h3 { font-size: 1.6rem; }
   .marco p { font-size: 0.95rem; opacity: 0.9; }
   .historia-linha { position: absolute; top: 0.85rem; left: 0; right: 0; height: 1px; background: var(--linha-clara); }
@@ -395,8 +395,8 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .legenda { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; font-size: 0.85rem; }
   .legenda li { display: flex; align-items: center; gap: 0.5rem; }
   .leg-produtor::before, .leg-consumidor::before { content: ''; width: 0.9rem; height: 0.9rem; border-radius: 3px; background: var(--lima); }
-  .leg-consumidor::before { background: var(--creme); }
-  .leg-arco::before { content: ''; width: 1.4rem; height: 2px; background: var(--lima); }
+  .leg-consumidor::before { background: var(--vermelho); }
+  .leg-arco::before { content: ''; width: 1.4rem; height: 2px; background: var(--branco); }
   .mercado-grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(4rem, 8vw, 6rem); }
   .mercado-grade h3 { font-size: 1.8rem; }
   .tabela-wrap { overflow-x: auto; }
@@ -411,6 +411,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   @media (max-width: 860px) { .mercado-cab, .mercado-grade { grid-template-columns: 1fr; } .cenario li { grid-template-columns: 6.5rem 1fr; } }
 
   /* 7. Negócios */
+  .negocios { background: var(--claro); }
   .negocios h2 { max-width: 12ch; }
   .negocios-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
   .negocio { display: flex; flex-direction: column; background: var(--branco); border-radius: 14px; padding: 2rem 1.75rem; scroll-margin-top: calc(var(--topo) + 1rem); border-top: 4px solid var(--lima); }
@@ -420,7 +421,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .verificar { list-style: none; padding: 0; margin: 0 0 1.75rem; font-size: 0.92rem; }
   .verificar li { padding: 0.55rem 0 0.55rem 1.6rem; border-bottom: 1px solid var(--linha); position: relative; }
   .verificar li::before { content: ''; position: absolute; left: 0.1rem; top: 0.95rem; width: 0.8rem; height: 0.45rem; border-left: 2px solid var(--lima); border-bottom: 2px solid var(--lima); transform: rotate(-45deg); }
-  .negocios-polo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--escuro); color: var(--creme); border-radius: 14px; }
+  .negocios-polo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--escuro); color: var(--branco); border-radius: 14px; }
   .negocios-polo p { margin: 0; font-weight: 500; }
   @media (max-width: 960px) { .negocios-grade { grid-template-columns: 1fr; } }
 
@@ -431,7 +432,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; align-content: start; background: rgba(12, 55, 51, 0.72); backdrop-filter: blur(10px); padding: 2rem; border-radius: 14px; }
   .formulario label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; }
   .formulario .largo { grid-column: 1 / -1; }
-  .formulario input, .formulario select { font: 400 1rem var(--texto); color: var(--creme); background: transparent; border: 0; border-bottom: 1.5px solid var(--linha-clara); padding: 0.65rem 0; border-radius: 0; }
+  .formulario input, .formulario select { font: 400 1rem var(--texto); color: var(--branco); background: transparent; border: 0; border-bottom: 1.5px solid var(--linha-clara); padding: 0.65rem 0; border-radius: 0; }
   .formulario select option { color: var(--escuro); }
   .formulario input:focus, .formulario select:focus { outline: none; border-bottom-color: var(--lima); }
   .formulario input[aria-invalid='true'] { border-bottom-color: #e8a87c; }

@@ -1,15 +1,17 @@
 /* Kit visual provisório do IBF (apresentação de redesign):
-   verde-escuro principal, verde-lima só em destaques, creme no fundo claro, cinza no texto.
+   verde-escuro principal, verde-lima só em destaques, branco no fundo claro, cinza no texto.
+   Vermelho da folha do mogno como cor quente da marca, em pontos de destaque (nunca com o verde-lima ao lado).
    Títulos em Barlow Condensed Bold caixa alta; texto em Montserrat Light com destaques em Bold. */
 :root {
   --escuro: #0c3733;
   --escuro-2: #164640;
   --lima: #9bbd11;
-  --creme: #fcefe2;
+  --vermelho: #b50404; /* folha do mogno */
+  --claro: #f2f4f1;    /* fundo claro alternado, neutro */
   --branco: #ffffff;
   --cinza: #3c3c3b;
   --linha: rgba(12, 55, 51, 0.16);
-  --linha-clara: rgba(252, 239, 226, 0.18);
+  --linha-clara: rgba(255, 255, 255, 0.18);
 
   --titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --texto: 'Montserrat Variable', system-ui, sans-serif;
@@ -31,7 +33,7 @@ html.lenis, html.lenis body { height: auto; }
 
 body {
   margin: 0;
-  background: var(--creme);
+  background: var(--branco);
   color: var(--cinza);
   font-family: var(--texto);
   font-weight: 300;
@@ -62,9 +64,14 @@ img, video { max-width: 100%; display: block; }
 
 .largura { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
 .secao { padding-block: clamp(5rem, 11vw, 9rem); position: relative; }
-.escura { background: var(--escuro); color: var(--creme); }
-.escura h1, .escura h2, .escura h3 { color: var(--creme); }
+.escura { background: var(--escuro); color: var(--branco); }
+.escura h1, .escura h2, .escura h3 { color: var(--branco); }
 .branca { background: var(--branco); }
+.vermelha { background: var(--vermelho); color: var(--branco); }
+.vermelha h1, .vermelha h2, .vermelha h3 { color: var(--branco); }
+.vermelha .botao-escuro { background: var(--branco); color: var(--vermelho); border-color: var(--branco); }
+.vermelha .botao-escuro:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
+.vermelha :focus-visible { outline-color: var(--branco); }
 .pular { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--lima); color: var(--escuro); padding: 0.6rem 1rem; font-weight: 700; }
 .pular:focus { left: 1rem; }
 
@@ -96,22 +103,22 @@ img, video { max-width: 100%; display: block; }
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
-.botao:hover { background: var(--creme); border-color: var(--creme); }
+.botao:hover { background: var(--branco); border-color: var(--branco); }
 .botao:active { transform: scale(0.98); }
 .botao-linha { background: transparent; color: inherit; border-color: currentColor; }
-.botao-linha:hover { background: var(--escuro); color: var(--creme); border-color: var(--escuro); }
-.escura .botao-linha:hover { background: var(--creme); color: var(--escuro); border-color: var(--creme); }
-.botao-escuro { background: var(--escuro); color: var(--creme); border-color: var(--escuro); }
+.botao-linha:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
+.escura .botao-linha:hover { background: var(--branco); color: var(--escuro); border-color: var(--branco); }
+.botao-escuro { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .botao-escuro:hover { background: var(--lima); color: var(--escuro); border-color: var(--lima); }
 
 /* Topo fixo */
 .progresso { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--lima); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
 .topo {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--topo);
-  color: var(--creme);
+  color: var(--branco);
   transition: background-color 0.3s, color 0.3s, transform 0.35s;
 }
-.topo.solido { background: rgba(252, 239, 226, 0.94); color: var(--escuro); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--linha); }
+.topo.solido { background: rgba(255, 255, 255, 0.94); color: var(--escuro); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--linha); }
 .topo.escondido { transform: translateY(-100%); }
 .topo-linha { display: flex; align-items: center; gap: 2rem; height: 100%; }
 .marca { display: flex; align-items: center; text-decoration: none; }
@@ -130,7 +137,7 @@ img, video { max-width: 100%; display: block; }
   .menu-mobile { display: block; }
   .menu-mobile summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 0.9rem; border: 1.5px solid currentColor; border-radius: 999px; }
   .menu-mobile summary::-webkit-details-marker { display: none; }
-  .menu-mobile nav { position: absolute; left: 0; right: 0; top: var(--topo); background: var(--creme); color: var(--escuro); display: grid; padding: 0.5rem 1.25rem 1.25rem; box-shadow: 0 1px 0 var(--linha); }
+  .menu-mobile nav { position: absolute; left: 0; right: 0; top: var(--topo); background: var(--branco); color: var(--escuro); display: grid; padding: 0.5rem 1.25rem 1.25rem; box-shadow: 0 1px 0 var(--linha); }
   .menu-mobile nav a { padding: 0.85rem 0; text-decoration: none; border-bottom: 1px solid var(--linha); font-weight: 500; }
 }
 @media (max-width: 480px) { .topo .botao span.longo { display: none; } }
@@ -149,7 +156,7 @@ img, video { max-width: 100%; display: block; }
 .perguntas details p { padding-bottom: 1.3rem; margin: 0; }
 
 /* Rodapé */
-.rodape { background: var(--escuro); color: var(--creme); padding: 5rem 0 2rem; font-size: 0.9rem; }
+.rodape { background: var(--escuro); color: var(--branco); padding: 5rem 0 2rem; font-size: 0.9rem; }
 .rodape a { text-decoration: none; }
 .rodape a:hover { color: var(--lima); }
 .rodape-grade { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 2.5rem; }

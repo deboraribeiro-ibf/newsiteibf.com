@@ -43,13 +43,13 @@ const arcos = destinos.map(([x, y]) => {
 
 <style>
   .mapa { width: 100%; height: auto; }
-  .paises path { fill: rgba(252, 239, 226, 0.12); stroke: var(--escuro); stroke-width: 0.5; transition: fill 0.6s; }
+  .paises path { fill: rgba(255, 255, 255, 0.12); stroke: var(--escuro); stroke-width: 0.5; transition: fill 0.6s; }
   :global(.mapa[data-fase='1']) .produtor,
   :global(.mapa[data-fase='2']) .produtor,
   :global(.mapa[data-fase='3']) .produtor { fill: var(--lima); }
   :global(.mapa[data-fase='2']) .consumidor,
-  :global(.mapa[data-fase='3']) .consumidor { fill: var(--creme); }
-  .arcos path { fill: none; stroke: var(--lima); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
+  :global(.mapa[data-fase='3']) .consumidor { fill: var(--vermelho); }
+  .arcos path { fill: none; stroke: var(--branco); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
   :global(.mapa[data-fase='3']) .arcos path { stroke-dashoffset: 0; }
   .origem { fill: var(--lima); stroke: var(--escuro); stroke-width: 2; }
   @media (prefers-reduced-motion: reduce) {
