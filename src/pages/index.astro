@@ -4,9 +4,10 @@ import Base from '../layouts/Base.astro';
 import Tronco from '../components/Tronco.astro';
 import Mapa from '../components/Mapa.astro';
 import Fundo from '../components/Fundo.astro';
-import { heroi, portas, institucional, linhaDoTempo, producao, mercado, negocios, workshop, AV, AC } from '../data/conteudo';
+import { heroi, portas, institucional, frase, linhaDoTempo, producao, aplicacoes, mercado, negocios, workshop, AV, AC } from '../data/conteudo';
 import { contato, links } from '../data/site';
-import { florestaModelo } from '../lib/url';
+import { florestaModelo, u } from '../lib/url';
+const srcset = (n: string) => `${u(`/img/${n}-800.webp`)} 800w, ${u(`/img/${n}-1600.webp`)} 1600w`;
 
 const pendente = (v: unknown) => typeof v === 'string' && v.startsWith('[');
 const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&text=${encodeURIComponent(msg)}`;
@@ -73,12 +74,13 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
     </div>
   </section>
 
-  <!-- 3b. Faixa de imagem -->
-  <section class="faixa escura" aria-hidden="true">
-    <Fundo nome="faixa" intensidade="leve" />
+  <!-- 3b. Faixa: a folha vermelha do mogno -->
+  <section class="faixa vermelha">
+    <Fundo nome="folha" intensidade="vermelho" />
+    <p class="faixa-frase">{frase}</p>
   </section>
 
-  <section class="secao institucional institucional-valores">
+  <section class="secao institucional institucional-valores vermelha">
     <div class="largura">
       <div class="valores">
         <h3 class="valores-titulo">Valores</h3>
@@ -137,6 +139,11 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
         </div>
         <div class="producao-visual">
           <div class="tronco-camada"><Tronco /></div>
+          <div class="etapa-fotos" aria-hidden="true">
+            {producao.etapas.map((e, i) => (
+              <img class:list={['etapa-foto', { atual: i === 0 }]} data-etapa={i} src={u(`/img/${e.img}-800.webp`)} alt="" loading="lazy" decoding="async" />
+            ))}
+          </div>
           <p class="tronco-ano" aria-hidden="true">Ano <span>18</span> de 18</p>
         </div>
       </div>
@@ -148,6 +155,24 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
           <div><dt>{c.rotulo}</dt><dd>{pendente(c.valor) ? <span class="av">{c.valor}</span> : <span data-contar={c.valor}>{c.valor}</span>}</dd></div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <!-- 5b. APLICAÇÕES -->
+  <section class="aplicacoes vermelha" id="aplicacoes">
+    <div class="largura aplic-cab">
+      <h2>{aplicacoes.titulo}</h2>
+      <p class="lead">{aplicacoes.texto}</p>
+    </div>
+    <div class="aplic-trilho">
+      <ul class="aplic-faixa">
+        {[0, 1].map((rep) => aplicacoes.itens.map((it) => (
+          <li class="aplic-item" aria-hidden={rep === 1 ? 'true' : undefined}>
+            <img src={u(`/img/${it.img}-800.webp`)} srcset={srcset(it.img)} sizes="(max-width: 700px) 70vw, 28vw" alt={rep === 0 ? it.legenda : ''} loading="lazy" decoding="async" />
+            <span>{it.legenda}</span>
+          </li>
+        )))}
+      </ul>
     </div>
   </section>
 
@@ -202,6 +227,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
       <div class="negocios-grade">
         {negocios.map((n) => (
           <article class="negocio revelar" id={n.id}>
+            <img class="negocio-img" src={u(`/img/${n.img}-800.webp`)} srcset={srcset(n.img)} sizes="(max-width: 960px) 90vw, 30vw" alt="" loading="lazy" decoding="async" />
             <h3>{n.titulo}</h3>
             <p>{n.texto}</p>
             <p class="verificar-titulo">Antes de decidir, verifique</p>
@@ -328,7 +354,11 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .declaracao h3 { font-size: 1.05rem; letter-spacing: 0.04em; color: var(--cinza); margin-bottom: 1rem; }
   .declaracao p { margin: 0; }
   .proposito p { font: 700 clamp(2rem, 3.6vw, 3rem)/0.98 var(--titulo); text-transform: uppercase; color: var(--vermelho); }
-  .faixa { height: clamp(22rem, 70vh, 40rem); position: relative; overflow: hidden; }
+  .faixa { height: clamp(24rem, 80vh, 44rem); position: relative; overflow: hidden; display: grid; place-items: center; }
+  .faixa-frase { position: relative; z-index: 1; margin: 0; max-width: 14ch; padding-inline: 1.25rem; text-align: center; font: 700 clamp(3rem, 9vw, 8rem)/0.9 var(--titulo); text-transform: uppercase; color: var(--branco); text-shadow: 0 2px 30px rgba(60, 0, 0, 0.35); }
+  .vermelha .valores-titulo, .vermelha .valor strong, .vermelha .unidades strong { color: var(--branco); }
+  .vermelha .valor { border-top-color: rgba(255, 255, 255, 0.3); }
+  .institucional-valores.vermelha { padding-top: clamp(4rem, 8vw, 6rem); }
   .valores { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; }
   .valores-titulo { font-size: var(--t-h2); margin: 0; }
   .valores ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
@@ -382,6 +412,10 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   :global(.pin-ativo) .etapa { opacity: 0.3; }
   :global(.pin-ativo) .etapa.atual { opacity: 1; }
   .producao-visual { position: relative; }
+  .etapa-fotos { position: absolute; right: -1.5rem; top: -1.5rem; width: 44%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(12, 55, 51, 0.55); border: 4px solid var(--branco); background: var(--escuro); }
+  .etapa-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.5s, transform 0.8s; }
+  .etapa-foto.atual { opacity: 1; transform: none; }
+  @media (max-width: 899px) { .etapa-fotos { width: 40%; right: -0.25rem; top: -0.5rem; border-width: 3px; } }
   .tronco-camada { will-change: transform; }
   .tronco-ano { position: absolute; right: 0; bottom: -0.5rem; margin: 0; font: 700 1.1rem/1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
   .tronco-ano span { font-size: 3rem; color: var(--escuro); }
@@ -398,7 +432,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   /* Celular com a cena fixada: tudo precisa caber em uma tela */
   @media (max-width: 899px) {
     :global(.pin-ativo) .producao-pin { min-height: 100svh; padding-block: calc(var(--topo) + 0.75rem) 1rem; align-items: stretch; }
-    :global(.pin-ativo) .producao-grade { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; }
+    :global(.pin-ativo) .producao-grade { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; height: 100%; }
     :global(.pin-ativo) .producao-texto { display: contents; }
     :global(.pin-ativo) .producao-texto h2 { order: 1; font-size: clamp(1.9rem, 8.5vw, 2.6rem); margin: 0; }
     :global(.pin-ativo) .producao-visual { order: 2; width: min(72vw, 40svh); margin: 0.25rem auto 0; }
@@ -408,6 +442,21 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
     :global(.pin-ativo) .etapa p { margin-left: 1.85rem; }
     :global(.pin-ativo) .tronco-ano { bottom: -0.25rem; }
   }
+
+  /* 5b. Aplicações */
+  .aplicacoes { padding-block: clamp(5rem, 10vw, 8rem); overflow: hidden; }
+  .aplic-cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: end; }
+  .aplic-cab h2 { margin: 0; max-width: 11ch; }
+  .aplic-cab p { margin: 0; }
+  .aplic-trilho { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .aplic-faixa { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; width: max-content; animation: deslizar 45s linear infinite; }
+  .aplic-trilho:hover .aplic-faixa { animation-play-state: paused; }
+  .aplic-item { width: clamp(16rem, 28vw, 24rem); flex: none; }
+  .aplic-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
+  .aplic-item span { display: block; margin-top: 0.75rem; font: 700 1.3rem/1 var(--titulo); text-transform: uppercase; }
+  @keyframes deslizar { to { transform: translateX(calc(-50% - 0.625rem)); } }
+  @media (prefers-reduced-motion: reduce) { .aplic-trilho { overflow-x: auto; } .aplic-faixa { animation: none; } }
+  @media (max-width: 760px) { .aplic-cab { grid-template-columns: 1fr; } .aplic-item { width: 70vw; } }
 
   /* 6. Mercado */
   .mercado-cab { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: end; }
@@ -435,8 +484,9 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .negocios { background: var(--claro); }
   .negocios h2 { max-width: 12ch; }
   .negocios-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
-  .negocio { display: flex; flex-direction: column; background: var(--branco); border-radius: 14px; padding: 2rem 1.75rem; scroll-margin-top: calc(var(--topo) + 1rem); border-top: 4px solid var(--lima); }
+  .negocio { display: flex; flex-direction: column; background: var(--branco); border-radius: 14px; padding: 2rem 1.75rem; scroll-margin-top: calc(var(--topo) + 1rem); overflow: hidden; }
   .negocio h3 { font-size: 1.9rem; }
+  .negocio-img { max-width: none; width: calc(100% + 3.5rem); margin: -2rem -1.75rem 1.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px 10px 0 0; display: block; }
   .negocio .botao { margin-top: auto; align-self: flex-start; }
   .verificar-titulo { font-weight: 700; font-size: 0.85rem; color: var(--escuro); margin: 0.75rem 0 0.25rem; }
   .verificar { list-style: none; padding: 0; margin: 0 0 1.75rem; font-size: 0.92rem; }

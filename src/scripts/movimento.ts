@@ -95,6 +95,16 @@ if (!reduzido) {
     y: () => -innerHeight * 0.12, ease: 'none', immediateRender: false,
     scrollTrigger: { trigger: '.heroi', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
   });
+  // aplicações: a faixa de fotos também corre com a rolagem
+  gsap.fromTo('.aplic-trilho', { x: 0 }, {
+    x: () => -innerWidth * 0.25, ease: 'none',
+    scrollTrigger: { trigger: '.aplicacoes', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+  });
+  // frase sobre a folha: entra em escala
+  gsap.from('.faixa-frase', {
+    scale: 0.85, opacity: 0, ease: 'none',
+    scrollTrigger: { trigger: '.faixa', start: 'top 85%', end: 'center 55%', scrub: true },
+  });
   // faixa de imagem: aproxima devagar
   gsap.fromTo('.faixa video', { scale: 1.18 }, {
     scale: 1, ease: 'none',
@@ -120,6 +130,11 @@ const mm = gsap.matchMedia();
 const historia = $('.historia')!;
 const producao = $('.producao')!;
 const etapas = $$('.etapa', producao);
+const fotos = $$('.etapa-foto', producao);
+const marcarEtapa = (i: number) => {
+  etapas.forEach((e, k) => e.classList.toggle('atual', k === i));
+  fotos.forEach((f, k) => f.classList.toggle('atual', k === i));
+};
 const aneis = $$<SVGPathElement>('.tronco [data-ano]', producao);
 const anoTxt = $('.tronco-ano span', producao)!;
 
@@ -170,7 +185,7 @@ mm.add(
     // Produção: o tronco ganha um anel por ano e as etapas avançam
     producao.classList.add('pin-ativo');
     mostrarAno(1);
-    etapas[0].classList.add('atual');
+    marcarEtapa(0);
     gsap.set('.tronco-camada', { scale: 0.7, rotate: -8 });
     gsap.timeline({
       scrollTrigger: {
@@ -178,8 +193,7 @@ mm.add(
         onUpdate: (s) => {
           const ano = Math.max(1, Math.min(18, Math.ceil(s.progress * 18)));
           mostrarAno(ano);
-          const i = Math.min(etapas.length - 1, Math.floor(s.progress * etapas.length));
-          etapas.forEach((e, k) => e.classList.toggle('atual', k === i));
+          marcarEtapa(Math.min(etapas.length - 1, Math.floor(s.progress * etapas.length)));
         },
       },
     }).to('.tronco-camada', { scale: 1, rotate: 0, ease: 'none' });
@@ -187,6 +201,7 @@ mm.add(
     return () => {
       producao.classList.remove('pin-ativo');
       etapas.forEach((e) => e.classList.remove('atual'));
+      marcarEtapa(fotos.length - 1);
       mostrarAno(18);
     };
   },

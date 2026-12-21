@@ -55,6 +55,9 @@ export const institucional = {
   ],
 };
 
+// 3c. Frase sobre a folha do mogno
+export const frase = 'Quem planta com tempo colhe legado.';
+
 // 4. História (linha do tempo horizontal)
 export const linhaDoTempo = [
   { ano: '1948', titulo: 'Raízes na Mata Atlântica', texto: 'A família Aquino Garcia começa a cultivar espécies nativas na Fazenda Granada, em Herculândia (SP).' },
@@ -73,15 +76,28 @@ export const producao = {
   divisao:
     'A propriedade é sua, com titularidade e documentação. A operação florestal é conduzida pelo IBF, com engenheiros florestais, dentro do modelo contratado.',
   etapas: [
-    { nome: 'Plantio', texto: 'Preparo do solo, plantio e cuidados intensivos nos primeiros anos, quando a floresta se estabelece.' },
-    { nome: 'Manejo', texto: 'Podas e desbastes conduzidos por engenheiros florestais formam troncos retos e madeira de maior qualidade.' },
-    { nome: 'Inventário florestal', texto: 'Medições periódicas registram crescimento, volume e sanidade de cada talhão. Você acompanha tudo pelo aplicativo.' },
-    { nome: 'Qualidade da madeira', texto: 'No fim do ciclo, a madeira é classificada e destinada ao mercado como toras, serrados ou lâminas.' },
+    { nome: 'Plantio', img: 'etapa-plantio', texto: 'Preparo do solo, plantio e cuidados intensivos nos primeiros anos, quando a floresta se estabelece.' },
+    { nome: 'Manejo', img: 'etapa-manejo', texto: 'Podas e desbastes conduzidos por engenheiros florestais formam troncos retos e madeira de maior qualidade.' },
+    { nome: 'Inventário florestal', img: 'etapa-inventario', texto: 'Medições periódicas registram crescimento, volume e sanidade de cada talhão. Você acompanha tudo pelo aplicativo.' },
+    { nome: 'Qualidade da madeira', img: 'etapa-qualidade', texto: 'No fim do ciclo, a madeira é classificada e destinada ao mercado como toras, serrados ou lâminas.' },
   ],
   contadores: [
     { valor: AV, rotulo: 'hectares plantados' },
     { valor: AV, rotulo: 'árvores em manejo' },
     { valor: AV, rotulo: 'm³ de volume estimado' },
+  ],
+};
+
+// 5b. Aplicações da madeira (faixa em movimento)
+export const aplicacoes = {
+  titulo: 'Da floresta para a indústria',
+  texto: 'A madeira do mogno africano chega a móveis, estruturas, acabamentos e instrumentos, no Brasil e no exterior.',
+  itens: [
+    { img: 'aplic-movel', legenda: 'Móveis e marcenaria fina' },
+    { img: 'aplic-serrada', legenda: 'Madeira serrada' },
+    { img: 'aplic-telhado', legenda: 'Estruturas e construção civil' },
+    { img: 'aplic-piano', legenda: 'Acabamentos e instrumentos' },
+    { img: 'aplic-tabuas', legenda: 'Tábuas classificadas' },
   ],
 };
 
@@ -111,6 +127,7 @@ export const mercado = {
 export const negocios = [
   {
     id: 'adquirir',
+    img: 'neg-adquirir',
     titulo: 'Adquirir terra e formar uma floresta',
     texto: 'Você adquire a propriedade rural, com transferência da titularidade. O IBF conduz implantação, manutenção, manejo, desbastes e a comercialização da madeira.',
     verificar: ['Matrícula, reserva legal e documentação da área', 'Escopo, prazos e reajuste do contrato de operação', 'Custos não incluídos, como ITBI, escritura e ITR'],
@@ -119,6 +136,7 @@ export const negocios = [
   },
   {
     id: 'vender',
+    img: 'neg-vender',
     titulo: 'Vender a madeira que já está plantada',
     texto: 'Para quem já tem mogno africano plantado: o IBF avalia a floresta e conecta a madeira a compradores, por plataformas próprias e de parceiros.',
     verificar: ['Inventário florestal atualizado', 'Idade, espaçamento e histórico de manejo', 'Documentação ambiental e de origem'],
@@ -127,6 +145,7 @@ export const negocios = [
   },
   {
     id: 'comprar',
+    img: 'neg-comprar',
     titulo: 'Comprar madeira',
     texto: 'Para indústrias e compradores: mogno africano de floresta plantada, com origem documentada.',
     verificar: ['Produto e especificação: tora, serrado ou lâmina', 'Volume e regularidade de fornecimento', 'Documentação de origem e rastreabilidade'],
