@@ -91,9 +91,12 @@ export const producao = {
 // 5b. Aplicações da madeira (faixa em movimento)
 export const aplicacoes = {
   titulo: 'Da floresta para a indústria',
-  texto: 'A madeira do mogno africano chega a móveis, estruturas, acabamentos e instrumentos, no Brasil e no exterior.',
+  texto: 'A madeira do mogno africano chega a móveis, embarcações, estruturas, acabamentos e instrumentos, no Brasil e no exterior.',
+  // img: nome do arquivo em public/img (sem -800/-1600.webp). Sem img, aparece o marcador [FOTO A VALIDAR].
+  // credito: aparece discreto sobre a foto. Use apenas fotos com licença ou autorização por escrito.
   itens: [
     { img: 'aplic-movel', legenda: 'Móveis e marcenaria fina' },
+    { img: '', legenda: 'Embarcações e indústria naval', credito: '' },
     { img: 'aplic-serrada', legenda: 'Madeira serrada' },
     { img: 'aplic-telhado', legenda: 'Estruturas e construção civil' },
     { img: 'aplic-piano', legenda: 'Acabamentos e instrumentos' },

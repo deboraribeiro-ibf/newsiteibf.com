@@ -171,8 +171,13 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
       <ul class="aplic-faixa">
         {[0, 1].map((rep) => aplicacoes.itens.map((it) => (
           <li class="aplic-item" aria-hidden={rep === 1 ? 'true' : undefined}>
-            <img src={u(`/img/${it.img}-800.webp`)} srcset={srcset(it.img)} sizes="(max-width: 700px) 70vw, 28vw" alt={rep === 0 ? it.legenda : ''} loading="lazy" decoding="async" />
-            <span>{it.legenda}</span>
+            <figure>
+              {it.img
+                ? <img src={u(`/img/${it.img}-800.webp`)} srcset={srcset(it.img)} sizes="(max-width: 700px) 70vw, 28vw" alt={rep === 0 ? it.legenda : ''} loading="lazy" decoding="async" />
+                : <div class="aplic-vazio"><span class="av">[FOTO A VALIDAR]</span></div>}
+              {it.img && it.credito && <figcaption class="credito">{it.credito}</figcaption>}
+            </figure>
+            <span class="aplic-legenda">{it.legenda}</span>
           </li>
         )))}
       </ul>
@@ -469,8 +474,11 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .aplic-trilho { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .aplic-faixa { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; width: max-content; animation: deslizar 22s linear infinite; }
   .aplic-item { width: clamp(16rem, 28vw, 24rem); flex: none; }
-  .aplic-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
-  .aplic-item span { display: block; margin-top: 0.75rem; font: 700 1.3rem/1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+  .aplic-item figure { margin: 0; position: relative; }
+  .aplic-item img, .aplic-vazio { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
+  .aplic-vazio { display: grid; place-items: center; background: var(--escuro); color: var(--branco); }
+  .credito { position: absolute; right: 0.6rem; bottom: 0.5rem; font-size: 0.68rem; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+  .aplic-legenda { display: block; margin-top: 0.75rem; font: 700 1.3rem/1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
   @keyframes deslizar { to { transform: translateX(calc(-50% - 0.625rem)); } }
   @media (prefers-reduced-motion: reduce) { .aplic-trilho { overflow-x: auto; } .aplic-faixa { animation: none; } }
   @media (max-width: 760px) { .aplic-cab { grid-template-columns: 1fr; } .aplic-item { width: 70vw; } .aplic-faixa { animation-duration: 16s; } }
