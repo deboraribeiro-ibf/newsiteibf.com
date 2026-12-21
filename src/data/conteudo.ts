@@ -96,7 +96,7 @@ export const aplicacoes = {
   // credito: aparece discreto sobre a foto. Use apenas fotos com licença ou autorização por escrito.
   itens: [
     { img: 'aplic-movel', legenda: 'Móveis e marcenaria fina' },
-    { img: '', legenda: 'Embarcações e indústria naval', credito: '' },
+    { img: 'aplic-barco', legenda: 'Embarcações e indústria naval', credito: 'Foto: Patrick / Unsplash' }, // provisória, licença Unsplash
     { img: 'aplic-serrada', legenda: 'Madeira serrada' },
     { img: 'aplic-telhado', legenda: 'Estruturas e construção civil' },
     { img: 'aplic-piano', legenda: 'Acabamentos e instrumentos' },
