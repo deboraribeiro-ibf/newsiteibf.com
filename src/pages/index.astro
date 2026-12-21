@@ -15,7 +15,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   <section class="heroi escura" id="inicio">
     <Fundo nome="heroi" intensidade="forte" />
     <div class="largura heroi-conteudo">
-      <h1 class="heroi-titulo">{heroi.titulo}</h1>
+      <h1 class="heroi-titulo">{heroi.titulo.map((l) => <span class="linha">{l}</span>)}</h1>
       <p class="lead heroi-texto">{heroi.texto}</p>
       <div class="heroi-acoes">
         <a class="botao" href="#visita">Visitar o Polo Florestal</a>
@@ -294,7 +294,9 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
 
   /* 1. Topo */
   .heroi { min-height: 100svh; display: flex; align-items: flex-end; position: relative; overflow: hidden; padding-block: calc(var(--topo) + 3rem) 3.5rem; }
-  .heroi-titulo { max-width: 9ch; margin-bottom: 0.25em; }
+  .heroi-titulo { font-size: clamp(2.7rem, 6.2vw, 6.2rem); max-width: 19ch; margin-bottom: 0.35em; }
+  .heroi-titulo .linha { display: block; }
+  .heroi-titulo .linha + .linha { margin-top: 0.12em; color: var(--lima); }
   .heroi-texto { max-width: 40ch; }
   .heroi-acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 3.5rem; }
   .contadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--linha-clara); }

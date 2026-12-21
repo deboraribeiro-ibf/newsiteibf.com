@@ -31,6 +31,8 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0c3733" />
+    <!-- Versão de teste: remover no lançamento -->
+    <meta name="robots" content="noindex, nofollow, noarchive" />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -42,7 +44,7 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
           {menu.map((m) => <a href={u(m.href)} data-secao={m.href.split('#')[1]}>{m.label}</a>)}
         </nav>
         <a class="link-noticias" href={links.blog}>Notícias do mercado</a>
-        <a class="botao" href={u('/#visita')}>Visitar o Polo<span class="longo">&nbsp;Florestal</span></a>
+        <a class="botao" href={u('/#visita')}><span>Visitar o Polo<span class="longo"> Florestal</span></span></a>
         <details class="menu-mobile">
           <summary>Menu</summary>
           <nav aria-label="Principal (celular)">
@@ -91,7 +93,7 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
         </div>
         <p class="rodape-mudas">O IBF não faz doação de mudas. Para projetos de reflorestamento e educação ambiental, acesse o <a href={links.ambiental}>Conteúdo ambiental</a>.</p>
         <div class="rodape-legal">
-          <span>{contato.razaoSocial}, CNPJ {contato.cnpj}</span>
+          <span>© {new Date().getFullYear()} {contato.razaoSocial}, CNPJ {contato.cnpj}. Textos, imagens e vídeos protegidos por direitos autorais. Reprodução proibida sem autorização.</span>
           <a href={u('/politica-de-privacidade')}>Política de privacidade</a>
         </div>
       </div>
@@ -113,6 +115,13 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
       };
       addEventListener('scroll', aoRolar, { passive: true });
       aoRolar();
+      // Dificulta salvar vídeos e imagens (clique direito e arrastar)
+      document.addEventListener('contextmenu', (e) => {
+        if ((e.target as Element).closest('video, img, .fundo, svg.tronco, svg.mapa')) e.preventDefault();
+      });
+      document.addEventListener('dragstart', (e) => {
+        if ((e.target as Element).closest('video, img')) e.preventDefault();
+      });
       document.querySelectorAll('.menu-mobile nav a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
       );

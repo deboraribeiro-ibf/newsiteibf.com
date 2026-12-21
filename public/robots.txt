@@ -1,0 +1,21 @@
+# Versão de teste: nada é indexado por buscadores nem coletado por robôs.
+# No lançamento, troque o bloco "User-agent: *" por "Allow: /" e mantenha os bloqueios abaixo.
+User-agent: *
+Disallow: /
+
+# Copiadores de site e robôs de IA (bloqueio permanente)
+User-agent: HTTrack
+User-agent: WebCopier
+User-agent: WebZIP
+User-agent: Offline Explorer
+User-agent: SiteSnagger
+User-agent: Teleport
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+Disallow: /

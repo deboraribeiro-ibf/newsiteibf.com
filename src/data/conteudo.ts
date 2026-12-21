@@ -9,9 +9,9 @@ const anosDeHistoria = new Date().getFullYear() - 1948;
 
 // 1. Topo
 export const heroi = {
-  titulo: 'Da terra à madeira nobre',
+  titulo: ['O mundo ainda precisa de madeira nobre.', 'Agora ela precisa ser plantada.'],
   texto:
-    'O IBF atua em toda a cadeia do mogno africano: produção florestal, conhecimento técnico, indústria e comércio da madeira.',
+    'O IBF une propriedade rural, produção florestal e comercialização para formar florestas de mogno africano.',
   contadores: [
     { valor: AV, rotulo: 'proprietários com terra no IBF' },
     { valor: AV, rotulo: 'hectares de mogno africano plantados' },

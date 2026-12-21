@@ -75,7 +75,7 @@ $$<HTMLAnchorElement>('.menu a[data-secao]').forEach((a) => {
 if (!reduzido) {
   /* ---------- Topo ---------- */
   gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('.heroi-titulo', { yPercent: 18, opacity: 0, duration: 1.1 })
+    .from('.heroi-titulo .linha', { yPercent: 30, opacity: 0, duration: 1, stagger: 0.25 })
     .from('.heroi-texto, .heroi-acoes', { y: 24, opacity: 0, duration: 0.8, stagger: 0.12 }, '-=0.6')
     .from('.heroi .contadores > div', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.4');
 

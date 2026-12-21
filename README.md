@@ -62,6 +62,8 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 - [ ] Data e frase do próximo Workshop
 - [ ] Confirmar endereços do blog e do site ambiental (`src/data/site.ts`)
 - [ ] Texto oficial da política de privacidade
+- [ ] No lançamento: remover a meta `noindex` de `src/layouts/Base.astro` e liberar `User-agent: *` em `public/robots.txt`
+- [ ] Avaliar repositório privado (hoje o código-fonte e os vídeos estão públicos no GitHub)
 
 ## Publicação
 
