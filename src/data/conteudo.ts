@@ -10,7 +10,7 @@ const anosDeOperacao = new Date().getFullYear() - 2006;
 
 // 1. Topo
 export const heroi = {
-  titulo: ['O mundo ainda precisa de madeira nobre.', 'Agora ela precisa ser plantada.'],
+  titulo: ['O mundo ainda precisará de madeira nobre.', 'Ela precisa ser plantada agora.'],
   texto:
     'O IBF une propriedade rural, produção florestal e comercialização para formar florestas de mogno africano.',
   contadores: [
