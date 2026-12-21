@@ -70,7 +70,9 @@ img, video { max-width: 100%; display: block; }
 .vermelha { background: var(--vermelho); color: var(--branco); }
 .vermelha h1, .vermelha h2, .vermelha h3 { color: var(--branco); }
 .vermelha .botao-escuro { background: var(--branco); color: var(--vermelho); border-color: var(--branco); }
-.vermelha .botao-escuro:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
+.vermelha .botao-vermelho { background: var(--vermelho); color: var(--branco); border-color: var(--vermelho); }
+.botao-vermelho:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
+.botao-escuro:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .vermelha :focus-visible { outline-color: var(--branco); }
 .pular { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--lima); color: var(--escuro); padding: 0.6rem 1rem; font-weight: 700; }
 .pular:focus { left: 1rem; }
@@ -109,6 +111,8 @@ img, video { max-width: 100%; display: block; }
 .botao-linha:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .escura .botao-linha:hover { background: var(--branco); color: var(--escuro); border-color: var(--branco); }
 .botao-escuro { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
+.botao-vermelho { background: var(--vermelho); color: var(--branco); border-color: var(--vermelho); }
+.botao-vermelho:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .botao-escuro:hover { background: var(--lima); color: var(--escuro); border-color: var(--lima); }
 
 /* Topo fixo */
