@@ -6,6 +6,7 @@ import Mapa from '../components/Mapa.astro';
 import Fundo from '../components/Fundo.astro';
 import { heroi, portas, institucional, linhaDoTempo, producao, mercado, negocios, workshop, AV, AC } from '../data/conteudo';
 import { contato, links } from '../data/site';
+import { florestaModelo } from '../lib/url';
 
 const pendente = (v: unknown) => typeof v === 'string' && v.startsWith('[');
 const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&text=${encodeURIComponent(msg)}`;
@@ -18,7 +19,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
       <h1 class="heroi-titulo">{heroi.titulo.map((l) => <span class="linha">{l}</span>)}</h1>
       <p class="lead heroi-texto">{heroi.texto}</p>
       <div class="heroi-acoes">
-        <a class="botao" href="#visita">Visitar o Polo Florestal</a>
+        <a class="botao" href={florestaModelo()}>Visitar a Floresta Modelo</a>
         <a class="botao botao-linha" href="#institucional">Conhecer o IBF</a>
       </div>
       <dl class="contadores">
@@ -209,9 +210,9 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
           </article>
         ))}
       </div>
-      <div class="negocios-polo">
+      <div class="negocios-floresta">
         <p>Conheça a operação de perto antes de qualquer decisão.</p>
-        <a class="botao" href="#visita">Visitar o Polo Florestal</a>
+        <a class="botao" href={florestaModelo()}>Visitar a Floresta Modelo</a>
       </div>
     </div>
   </section>
@@ -276,7 +277,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
       return;
     }
     const msg = [
-      'Olá! Quero visitar o Polo Florestal do IBF.',
+      'Olá! Quero visitar a Floresta Modelo do IBF.',
       `Nome: ${d.get('nome')}`,
       `Telefone: ${d.get('telefone')}`,
       d.get('cidade') && `Cidade: ${d.get('cidade')}`,
@@ -441,8 +442,8 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
   .verificar { list-style: none; padding: 0; margin: 0 0 1.75rem; font-size: 0.92rem; }
   .verificar li { padding: 0.55rem 0 0.55rem 1.6rem; border-bottom: 1px solid var(--linha); position: relative; }
   .verificar li::before { content: ''; position: absolute; left: 0.1rem; top: 0.95rem; width: 0.8rem; height: 0.45rem; border-left: 2px solid var(--lima); border-bottom: 2px solid var(--lima); transform: rotate(-45deg); }
-  .negocios-polo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--escuro); color: var(--branco); border-radius: 14px; }
-  .negocios-polo p { margin: 0; font-weight: 500; }
+  .negocios-floresta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--escuro); color: var(--branco); border-radius: 14px; }
+  .negocios-floresta p { margin: 0; font-weight: 500; }
   @media (max-width: 960px) { .negocios-grade { grid-template-columns: 1fr; } }
 
   /* 8. Visita */

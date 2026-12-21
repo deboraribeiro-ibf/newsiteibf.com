@@ -4,7 +4,7 @@ import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { menu, contato, redes, links } from '../data/site';
-import { u } from '../lib/url';
+import { u, florestaModelo } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -44,7 +44,7 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
           {menu.map((m) => <a href={u(m.href)} data-secao={m.href.split('#')[1]}>{m.label}</a>)}
         </nav>
         <a class="link-noticias" href={links.blog}>Notícias do mercado</a>
-        <a class="botao" href={u('/#visita')}><span>Visitar o Polo<span class="longo"> Florestal</span></span></a>
+        <a class="botao" href={florestaModelo()}><span><span class="longo">Visitar a </span>Floresta Modelo</span></a>
         <details class="menu-mobile">
           <summary>Menu</summary>
           <nav aria-label="Principal (celular)">
@@ -71,7 +71,7 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
             <h2>Serviços</h2>
             <ul>
               <li><a href={u('/#negocios')}>Empreendimento florestal</a></li>
-              <li><a href={u('/#visita')}>Polo Florestal</a></li>
+              <li><a href={florestaModelo()}>Floresta Modelo</a></li>
               <li><a href={links.workshop} rel="noopener">Workshop Mogno Africano</a></li>
               <li><a href={links.clickMudas} rel="noopener">Loja Click Mudas</a></li>
               <li><a href={u('/perguntas-frequentes')}>Perguntas frequentes</a></li>

@@ -1,15 +1,15 @@
 ---
 import { contato } from '../data/site';
-import { u } from '../lib/url';
+import { florestaModelo } from '../lib/url';
 ---
 <section class="secao escura contato-bloco">
   <div class="largura contato-grade">
     <div>
       <h2>Venha ver de perto</h2>
-      <p class="lead">Converse com a equipe sobre as propriedades disponíveis, o modelo de operação ou agende uma visita ao Polo Florestal.</p>
+      <p class="lead">Converse com a equipe sobre as propriedades disponíveis, o modelo de operação ou agende uma visita à Floresta Modelo.</p>
     </div>
     <ul class="canais">
-      <li><a class="botao" href={u('/#visita')}>Visitar o Polo Florestal</a></li>
+      <li><a class="botao" href={florestaModelo()}>Visitar a Floresta Modelo</a></li>
       <li><span>Telefone</span><a href={contato.telefoneHref}>{contato.telefone}</a></li>
       <li><span>E-mail</span><a href={`mailto:${contato.email}`}>{contato.email}</a></li>
     </ul>

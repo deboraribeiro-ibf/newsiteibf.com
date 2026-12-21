@@ -40,6 +40,8 @@ export const menu = [
 ];
 
 export const links = {
+  // TODO: endereço da landing page da Floresta Modelo. Enquanto vazio, os botões levam ao formulário de visita.
+  florestaModelo: '',
   blog: 'https://ibflorestas.com.br/blog/', // TODO confirmar endereço do blog
   ambiental: 'https://ibflorestas.org.br', // TODO confirmar site ambiental (.org)
   workshop: 'https://workshopmognoafricano.org.br',

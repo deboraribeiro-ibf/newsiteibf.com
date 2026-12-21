@@ -12,7 +12,7 @@ npm run build    # site final em dist/
 
 ## Estrutura da página inicial
 
-1. **Topo**: vídeo de fundo, título, contadores e botão "Visitar o Polo Florestal"
+1. **Topo**: vídeo de fundo, título, contadores e botão "Visitar a Floresta Modelo" (link da landing page em `src/data/site.ts`)
 2. **Portas de entrada**: adquirir terra, vender madeira plantada, comprar madeira
 3. **Institucional**: história da família, propósito, missão, visão, valores e unidades
 4. **História**: linha do tempo horizontal que avança com a rolagem (cena fixada)
