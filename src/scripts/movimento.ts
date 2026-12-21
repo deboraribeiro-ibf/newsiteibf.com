@@ -90,10 +90,10 @@ if (!reduzido) {
       scrollTrigger: { trigger: f.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
-  // o herói afunda e escurece ao sair
-  gsap.to('.heroi-conteudo', {
-    yPercent: -12, opacity: 0.25, ease: 'none',
-    scrollTrigger: { trigger: '.heroi', start: 'top top', end: 'bottom top', scrub: true },
+  // o conteúdo do topo sobe um pouco mais devagar que a página ao sair (sem apagar o texto)
+  gsap.fromTo('.heroi-conteudo', { y: 0 }, {
+    y: () => -innerHeight * 0.12, ease: 'none', immediateRender: false,
+    scrollTrigger: { trigger: '.heroi', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
   });
   // faixa de imagem: aproxima devagar
   gsap.fromTo('.faixa video', { scale: 1.18 }, {
