@@ -76,7 +76,8 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 - [ ] Números do topo: proprietários, hectares, árvores
 - [ ] Números da produção: hectares, árvores em manejo, volume estimado
 - [ ] Datas da linha do tempo marcadas [A CONFIRMAR]
-- [ ] Fontes do cenário de mercado (R$ 23,6 bi, R$ 18,8 bi, 32,1%, 21 mi m³)
+- [x] Cenário de mercado atualizado para IBGE PEVS 2025 (os números antigos eram da PEVS 2020; o de 21 mi m³ saiu por não ter fonte)
+- [ ] Atualizar o cenário quando sair a PEVS 2026 (setembro/outubro de 2027)
 - [x] Painel de preços preenchido com ITTO 30:22 (16 a 30 nov 2026) e câmbio de 21/12/2026
 - [ ] Conferir a edição de 1 a 15 dez 2026 do ITTO (não foi possível abrir o PDF daqui)
 - [x] Atualização do painel: mensal, preço e câmbio no mesmo dia, por Débora

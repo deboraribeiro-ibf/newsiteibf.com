@@ -136,12 +136,18 @@ export const mercado = {
     ],
   },
   nota: 'Preços indicativos de exportação da África Ocidental e Central, onde o mogno africano é nativo. Não representam o preço do mogno africano plantado no Brasil, que depende de idade, classe, volume e negociação. Valores em reais convertidos pelo câmbio indicado, só como referência.',
+  // Cenário no Brasil: IBGE, PEVS 2025 (divulgada em 24/09/2026). Atualize todo ano, quando sair a PEVS nova (setembro/outubro).
   cenario: [
-    { valor: 'R$ 23,6 bi', texto: 'movimentados pela produção florestal no Brasil' },
-    { valor: 'R$ 18,8 bi', texto: 'desse total vêm da silvicultura' },
-    { valor: '32,1%', texto: 'do valor da produção de florestas plantadas está em Minas Gerais' },
-    { valor: '21 mi m³', texto: 'por ano é a demanda de madeira projetada, quatro vezes a atual' },
+    { valor: 'R$ 47,9 bi', texto: 'foi o valor da produção florestal brasileira em 2025, recorde da série' },
+    { valor: 'R$ 41 bi', texto: 'vieram da silvicultura, as florestas plantadas: 85,6% do total' },
+    { valor: '22,5%', texto: 'do valor da silvicultura nacional está em Minas Gerais, o estado líder' },
+    { valor: '10,4 mi ha', texto: 'de florestas plantadas no país em 2025' },
   ],
+  cenarioFonte: {
+    nome: 'IBGE, Produção da Extração Vegetal e da Silvicultura (PEVS) 2025',
+    data: 'divulgada em 24/09/2026',
+    url: 'https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9105-producao-da-extracao-vegetal-e-da-silvicultura.html',
+  },
 };
 
 // 7. Negócios

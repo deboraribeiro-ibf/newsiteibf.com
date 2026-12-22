@@ -234,7 +234,7 @@ const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&t
           <ul class="cenario">
             {mercado.cenario.map((c) => <li><strong>{c.valor}</strong><span>{c.texto}</span></li>)}
           </ul>
-          <p class="nota">Fonte: <span class="av">{AC}</span></p>
+          <p class="nota fonte-precos">Fonte: <a href={mercado.cenarioFonte.url} rel="noopener" target="_blank">{mercado.cenarioFonte.nome}</a>, {mercado.cenarioFonte.data}.</p>
         </div>
       </div>
     </div>
