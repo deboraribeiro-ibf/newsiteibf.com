@@ -35,6 +35,20 @@ Em celular e com "reduzir movimento" ligado, as cenas fixadas viram listas comun
 | Logo (provisório) | `src/components/Logo.astro` |
 | Vídeos de fundo | `public/media/*.mp4` (com pôster `.jpg` do mesmo nome) |
 
+## Como atualizar o painel de preços
+
+Tudo fica em `src/data/conteudo.ts`, no bloco `precos`:
+
+1. Baixe a edição mais recente do ITTO Tropical Timber Market Report (itto.int > Market Information Service, cadastro gratuito).
+2. Nas tabelas de África Ocidental e Gana, copie: tora Acajou/Khaya/N'Gollon (LM), serrada Khaya FAS GMS,
+   serrada Khaya ivorensis de Gana (seca ao ar e em estufa) e lâmina faqueada de mogno de Gana. Todos em € por m³ FOB.
+3. Atualize `fonte.edicao` e `fonte.periodo`.
+4. Atualize `cambio.eurBrl` e `cambio.data` juntos. Os valores em reais são calculados sozinhos.
+5. Faça o push. O site publica em cerca de um minuto.
+
+Escopo: o ITTO cobre exportações da África Ocidental e Central. Não traz preço de mogno plantado no Brasil,
+e o site deixa isso escrito abaixo da tabela.
+
 ## Copy
 
 Segue `docs/diretriz-comunicacao.md` e a apresentação de redesign: abordagem patrimonial, sem a palavra
@@ -61,7 +75,9 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 - [ ] Números da produção: hectares, árvores em manejo, volume estimado
 - [ ] Datas da linha do tempo marcadas [A CONFIRMAR]
 - [ ] Fontes do cenário de mercado (R$ 23,6 bi, R$ 18,8 bi, 32,1%, 21 mi m³)
-- [ ] Painel de preços: origem, data e fonte de cada produto
+- [x] Painel de preços preenchido com ITTO 30:22 (16 a 30 nov 2026) e câmbio de 21/12/2026
+- [ ] Conferir a edição de 1 a 15 dez 2026 do ITTO (não foi possível abrir o PDF daqui)
+- [ ] Definir periodicidade e responsável pela atualização de preço e câmbio
 - [ ] Países do mapa (origem e mercados)
 - [ ] Aprovação de propósito, missão, visão e valores
 - [ ] Data e frase do próximo Workshop

@@ -113,12 +113,29 @@ export const mercado = {
   // códigos ISO 3166 numéricos (world-atlas). Listas a validar com a equipe comercial.
   produtores: ['076', '288', '384', '566', '120'],
   consumidores: ['840', '124', '276', '250', '826', '380', '724', '528', '056', '620'],
-  tabela: [
-    { produto: 'Tora', unidade: 'm³' },
-    { produto: 'Madeira serrada', unidade: 'm³' },
-    { produto: 'Lâmina', unidade: 'm²' },
-  ],
-  nota: 'Preços variam por produto, classe, origem e data. Nenhuma cotação isolada representa o preço do mogno africano.',
+  // ---------------------------------------------------------------------------
+  // PAINEL DE PREÇOS: atualize aqui a cada nova edição do ITTO e do câmbio.
+  // Fonte: ITTO Tropical Timber Market Report (quinzenal, cadastro gratuito em itto.int).
+  // Valores em euros por m³, FOB porto de origem (África Ocidental e Central).
+  // ---------------------------------------------------------------------------
+  precos: {
+    fonte: {
+      nome: 'ITTO Tropical Timber Market Report',
+      edicao: '30:22',
+      periodo: '16 a 30 de novembro de 2026',
+      url: 'https://www.itto.int/market_information_service/',
+    },
+    // Câmbio único usado em todas as conversões. Atualize valor e data juntos.
+    cambio: { eurBrl: 6.07, data: '21/12/2026' },
+    itens: [
+      { produto: 'Tora', espec: 'Acajou / Khaya / N’Gollon, qualidade LM', origem: 'África Ocidental', eur: 220 },
+      { produto: 'Madeira serrada', espec: 'Khaya, FAS GMS', origem: 'África Ocidental', eur: 420 },
+      { produto: 'Madeira serrada', espec: 'Khaya ivorensis, FAS, seca ao ar', origem: 'Gana', eur: 783 },
+      { produto: 'Madeira serrada', espec: 'Khaya ivorensis, FAS, seca em estufa', origem: 'Gana', eur: 927 },
+      { produto: 'Lâmina faqueada', espec: 'Mogno', origem: 'Gana', eur: 1971 },
+    ],
+  },
+  nota: 'Preços indicativos de exportação da África Ocidental e Central, onde o mogno africano é nativo. Não representam o preço do mogno africano plantado no Brasil, que depende de idade, classe, volume e negociação. Valores em reais convertidos pelo câmbio indicado, só como referência.',
   cenario: [
     { valor: 'R$ 23,6 bi', texto: 'movimentados pela produção florestal no Brasil' },
     { valor: 'R$ 18,8 bi', texto: 'desse total vêm da silvicultura' },
