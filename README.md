@@ -39,6 +39,8 @@ Em celular e com "reduzir movimento" ligado, as cenas fixadas viram listas comun
 
 Tudo fica em `src/data/conteudo.ts`, no bloco `precos`:
 
+Periodicidade: uma vez por mês, preço e câmbio no mesmo dia. Responsável: Débora.
+
 1. Baixe a edição mais recente do ITTO Tropical Timber Market Report (itto.int > Market Information Service, cadastro gratuito).
 2. Nas tabelas de África Ocidental e Gana, copie: tora Acajou/Khaya/N'Gollon (LM), serrada Khaya FAS GMS,
    serrada Khaya ivorensis de Gana (seca ao ar e em estufa) e lâmina faqueada de mogno de Gana. Todos em € por m³ FOB.
@@ -77,7 +79,7 @@ e em loop: `heroi` (copa, tronco, fileiras, pôr do sol), `faixa` (madeira serra
 - [ ] Fontes do cenário de mercado (R$ 23,6 bi, R$ 18,8 bi, 32,1%, 21 mi m³)
 - [x] Painel de preços preenchido com ITTO 30:22 (16 a 30 nov 2026) e câmbio de 21/12/2026
 - [ ] Conferir a edição de 1 a 15 dez 2026 do ITTO (não foi possível abrir o PDF daqui)
-- [ ] Definir periodicidade e responsável pela atualização de preço e câmbio
+- [x] Atualização do painel: mensal, preço e câmbio no mesmo dia, por Débora
 - [ ] Países do mapa (origem e mercados)
 - [ ] Aprovação de propósito, missão, visão e valores
 - [ ] Data e frase do próximo Workshop
