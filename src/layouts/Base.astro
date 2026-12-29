@@ -45,13 +45,11 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
         <nav class="menu" aria-label="Principal">
           {menu.map((m) => <a href={u(m.href)} data-secao={m.href.split('#')[1]}>{m.label}</a>)}
         </nav>
-        <a class="link-noticias" href={links.blog}>Notícias do mercado</a>
         <a class="botao" href={florestaModelo()}><span><span class="longo">Visitar a </span>Floresta Modelo</span></a>
         <details class="menu-mobile">
           <summary>Menu</summary>
           <nav aria-label="Principal (celular)">
             {menu.map((m) => <a href={u(m.href)}>{m.label}</a>)}
-            <a href={links.blog}>Notícias do mercado</a>
           </nav>
         </details>
       </div>

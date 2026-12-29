@@ -131,12 +131,10 @@ img, video { max-width: 100%; display: block; }
 .menu a { text-decoration: none; position: relative; padding-block: 0.4rem; }
 .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lima); transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
 .menu a:hover::after, .menu a.ativo::after { transform: scaleX(1); }
-.link-noticias { font-size: 0.85rem; font-weight: 500; text-decoration: none; opacity: 0.85; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-.link-noticias:hover { opacity: 1; }
 .topo .botao { padding: 0.7rem 1.15rem; font-size: 0.85rem; white-space: nowrap; }
 .menu-mobile { display: none; }
 @media (max-width: 1020px) {
-  .menu, .topo-linha > .link-noticias { display: none; }
+  .menu { display: none; }
   .topo .botao { margin-left: auto; }
   .menu-mobile { display: block; }
   .menu-mobile summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 0.9rem; border: 1.5px solid currentColor; border-radius: 999px; }
