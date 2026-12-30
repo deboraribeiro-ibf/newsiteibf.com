@@ -1,0 +1,101 @@
+---
+// Dobra de parceiros: três faixas em movimento contínuo, uma por grupo, em sentidos alternados.
+import fs from 'node:fs';
+import path from 'node:path';
+import { parceiros, grupos, type Grupo } from '../data/parceiros';
+import { u } from '../lib/url';
+import { textos, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = textos(lang);
+const P = t.parceiros;
+const i = ({ pt: 0, en: 1, es: 2, zh: 3 } as const)[lang];
+const temLogo = (arquivo: string) => fs.existsSync(path.join(process.cwd(), 'public', 'parceiros', arquivo));
+const iniciais = (nome: string) => nome.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(/\s+/).filter((p) => p.length > 2 || /^[A-Z0-9]+$/.test(p)).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+const ordem: Grupo[] = ['plantio', 'viveiros', 'rede'];
+const faixas = ordem.map((g) => ({ g, itens: parceiros.filter((p) => p.grupo === g) }));
+---
+<section class="secao parceiros" id="parceiros">
+  <div class="largura parceiros-cabeca">
+    <div>
+      <h2 class="revelar-titulo">{P.titulo}</h2>
+      <p class="lead revelar">{P.texto}</p>
+    </div>
+    <p class="parceiros-total revelar"><strong>{parceiros.length}</strong><span>{P.total}</span></p>
+  </div>
+
+  <div class="faixas">
+    {faixas.map(({ g, itens }, n) => (
+      <div class="faixa-parceiros" data-sentido={n % 2 ? 'direita' : 'esquerda'}>
+        <h3 class="faixa-rotulo largura">{grupos[g][i]} <span>{itens.length}</span></h3>
+        <div class="faixa-janela">
+          <div class="faixa-desloca">
+            <ul class="faixa-trilho" style={`--dur:${itens.length * 4.2}s`}>
+              {[0, 1].map((copia) =>
+                itens.map((p) => (
+                  <li class="parceiro" aria-hidden={copia ? 'true' : undefined}>
+                    <div class="parceiro-logo">
+                      {temLogo(p.logo) ? (
+                        <img src={u(`/parceiros/${p.logo}`)} alt={copia ? '' : `${p.nome}`} loading="lazy" decoding="async" width="160" height="80" />
+                      ) : (
+                        <span class="parceiro-sigla" aria-hidden="true">{iniciais(p.nome)}</span>
+                      )}
+                    </div>
+                    <div class="parceiro-texto">
+                      <strong>{p.nome}</strong>
+                      {p.d && <span>{p.d[i]}</span>}
+                    </div>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .parceiros { background: var(--branco); overflow: hidden; }
+  .parceiros-cabeca { display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .parceiros-cabeca h2 { margin-bottom: 1rem; }
+  .parceiros-cabeca .lead { max-width: 38rem; margin: 0; }
+  .parceiros-total { margin: 0; display: flex; flex-direction: column; align-items: flex-end; color: var(--escuro); }
+  .parceiros-total strong { font: 700 clamp(4rem, 9vw, 7.5rem)/0.85 var(--titulo); color: var(--lima); }
+  .parceiros-total span { font-size: 0.95rem; font-weight: 600; }
+
+  .faixas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .faixa-parceiros { min-width: 0; }
+  .faixa-rotulo { font: 600 0.95rem/1 var(--texto); color: var(--escuro); margin: 0 auto 0.85rem; display: flex; align-items: center; gap: 0.6rem; text-transform: none; letter-spacing: 0; }
+  .faixa-rotulo span { font: 700 0.8rem/1 var(--texto); background: var(--claro); border-radius: 999px; padding: 0.3rem 0.55rem; }
+  .faixa-rotulo::before { content: ''; width: 1.5rem; height: 3px; background: var(--vermelho); border-radius: 2px; }
+
+  .faixa-janela { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .faixa-trilho { list-style: none; margin: 0; padding: 0.25rem 0; display: flex; gap: 1rem; width: max-content; animation: rolar var(--dur) linear infinite; }
+  .faixa-parceiros[data-sentido='direita'] .faixa-trilho { animation-direction: reverse; }
+  .faixa-janela:hover .faixa-trilho, .faixa-janela:focus-within .faixa-trilho { animation-play-state: paused; }
+  @keyframes rolar { to { transform: translateX(calc(-50% - 0.5rem)); } }
+
+  .parceiro { width: 19rem; flex: none; display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; padding: 0.9rem 1.1rem 0.9rem 0.9rem; background: var(--claro); border-radius: 14px; transition: background-color 0.3s, transform 0.3s; }
+  .parceiro:hover { background: #e6ebe4; transform: translateY(-3px); }
+  .parceiro-logo { height: 4.25rem; background: var(--branco); border-radius: 10px; display: grid; place-items: center; padding: 0.5rem; }
+  .parceiro-logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+  .parceiro:hover .parceiro-logo img { filter: none; opacity: 1; }
+  .parceiro-sigla { font: 700 1.6rem/1 var(--titulo); color: var(--escuro); letter-spacing: 0.02em; }
+  .parceiro-texto { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .parceiro-texto strong { font-size: 0.95rem; color: var(--escuro); line-height: 1.2; }
+  .parceiro-texto span { font-size: 0.8rem; line-height: 1.35; color: var(--cinza); }
+
+  @media (max-width: 760px) {
+    .parceiros-cabeca { grid-template-columns: 1fr; }
+    .parceiros-total { align-items: flex-start; }
+    .parceiro { width: 16rem; grid-template-columns: 4.5rem 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faixa-trilho { animation: none; }
+    .faixa-janela { overflow-x: auto; mask-image: none; }
+    .parceiro[aria-hidden='true'] { display: none; }
+  }
+</style>

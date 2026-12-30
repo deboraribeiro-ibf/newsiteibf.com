@@ -35,6 +35,7 @@ export const es: Textos = {
       { label: 'Institucional', hash: 'institucional' },
       { label: 'Producción', hash: 'producao' },
       { label: 'Mercado', hash: 'mercado' },
+      { label: 'Socios', hash: 'parceiros' },
       { label: 'Negocios', hash: 'negocios' },
     ],
     visitarA: 'Visitar el ',
@@ -192,6 +193,11 @@ export const es: Textos = {
       { valor: '10,4 M ha', texto: 'de bosques plantados en el país en 2025' },
     ],
     cenarioFonteNome: 'IBGE (Instituto Brasileño de Geografía y Estadística), Producción de la Extracción Vegetal y de la Silvicultura (PEVS) 2025',
+  },
+  parceiros: {
+    titulo: 'Quién planta con el IBF',
+    texto: 'Empresas, instituciones y proyectos que han plantado, apoyado o construido con el IBF: de la compensación de emisiones a los viveros forestales.',
+    total: 'socios a lo largo de la historia',
   },
   negocios: c.negocios.map((n, i) => ({
     ...n,

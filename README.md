@@ -29,6 +29,7 @@ Em celular e com "reduzir movimento" ligado, as cenas fixadas viram listas comun
 | O quê | Arquivo |
 |---|---|
 | Toda a copy da página inicial (português) | `src/data/conteudo.ts` |
+| Parceiros (nome, grupo, descrição nos 4 idiomas) | `src/data/parceiros.ts`; logos em `public/parceiros/` com o nome indicado em cada item |
 | Versões em inglês, espanhol e chinês | `src/i18n/en.ts`, `es.ts`, `zh.ts` (textos de interface em português: `src/i18n/pt.ts`) |
 | Contatos, endereços, redes, menu, links externos, FAQ | `src/data/site.ts` |
 | Cores, fontes, botões, topo, rodapé | `src/styles/global.css`, `src/layouts/Base.astro` |

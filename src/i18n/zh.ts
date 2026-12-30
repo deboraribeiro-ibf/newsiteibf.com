@@ -36,6 +36,7 @@ export const zh: Textos = {
       { label: '关于我们', hash: 'institucional' },
       { label: '生产', hash: 'producao' },
       { label: '市场', hash: 'mercado' },
+      { label: '合作伙伴', hash: 'parceiros' },
       { label: '合作方式', hash: 'negocios' },
     ],
     visitarA: '参观',
@@ -188,6 +189,11 @@ export const zh: Textos = {
       { valor: '1040万公顷', texto: '2025 年巴西人工林面积' },
     ],
     cenarioFonteNome: '巴西地理与统计研究所（IBGE），《植物采集与人工林生产调查》（PEVS）2025',
+  },
+  parceiros: {
+    titulo: '与 IBF 一起植树的伙伴',
+    texto: '与 IBF 一起植树、提供支持或共同建设的企业、机构和项目：从碳排放补偿到林业苗圃。',
+    total: '历年合作伙伴',
   },
   negocios: c.negocios.map((n, i) => ({
     ...n,

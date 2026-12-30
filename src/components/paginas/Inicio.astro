@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Tronco from '../Tronco.astro';
 import Mapa from '../Mapa.astro';
 import Fundo from '../Fundo.astro';
+import Parceiros from '../Parceiros.astro';
 import { contato, links } from '../../data/site';
 import { mercado as mercadoBase } from '../../data/conteudo';
 import { u } from '../../lib/url';
@@ -255,6 +256,8 @@ const F = T.form;
   </section>
 
   <!-- 7. NEGÓCIOS -->
+  <Parceiros lang={lang} />
+
   <section class="secao negocios" id="negocios">
     <div class="largura">
       <h2 class="revelar-titulo">{T.caminhos}</h2>

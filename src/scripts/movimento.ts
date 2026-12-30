@@ -123,6 +123,14 @@ if (!reduzido) {
     start: 'top 88%', once: true,
     onEnter: (els) => gsap.from(els, { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }),
   });
+
+  /* Parceiros: as faixas entram deslizando e respondem à rolagem, em sentidos opostos */
+  $$('.faixa-parceiros').forEach((f, n) => {
+    const desloca = $('.faixa-desloca', f)!;
+    const sentido = f.dataset.sentido === 'direita' ? 1 : -1;
+    gsap.from(f, { opacity: 0, x: -sentido * 80, duration: 1, delay: n * 0.12, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 90%', once: true } });
+    gsap.fromTo(desloca, { x: -sentido * 120 }, { x: sentido * 120, ease: 'none', scrollTrigger: { trigger: '.parceiros', start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 }
 
 /* ---------- Cenas fixadas (só telas largas, sem reduzir movimento) ---------- */
