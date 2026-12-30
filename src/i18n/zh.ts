@@ -1,0 +1,262 @@
+// 简体中文。数字、价格和汇率来自 src/data/conteudo.ts；这里只放文字。
+// 传播准则：不使用“投资”“投资者”“回报/收益率”。只谈产权、经营和市场。
+import * as c from '../data/conteudo';
+import { faq } from '../data/site';
+import type { Textos } from './index';
+
+const AV = '[待核实]';
+const AC = '[待确认]';
+const v = <T,>(x: T) => (x === c.AV ? AV : x === c.AC ? AC : x);
+
+const produto: Record<string, string> = { Tora: '原木', 'Madeira serrada': '锯材', 'Lâmina faqueada': '刨切单板' };
+const origem: Record<string, string> = { 'África Ocidental': '西非', Gana: '加纳' };
+const espec = (s: string) =>
+  s.replace('qualidade LM', 'LM 级').replace('seca ao ar', '气干').replace('seca em estufa', '窑干').replace(/^Mogno$/, '桃花心木');
+const cidades: Record<string, string> = { 'Londrina (PR)': '隆德里纳（巴拉那州）', 'Curitiba (PR)': '库里蒂巴（巴拉那州）', 'Apucarana (PR)': '阿普卡拉纳（巴拉那州）' };
+const papeis: Record<string, string> = { 'Sede administrativa': '行政总部', 'Unidade de tecnologia': '技术中心', 'Click Mudas': 'Click Mudas 苗圃' };
+
+export const zh: Textos = {
+  lang: 'zh' as any,
+  locale: 'zh-CN',
+  AV,
+  AC,
+  meta: {
+    titulo: 'IBF 巴西林业研究所 | 非洲桃花心木，从土地到名贵木材',
+    sufixo: 'IBF 巴西林业研究所',
+    descricao: 'IBF 将农村土地产权、非洲桃花心木林业生产和名贵木材销售连为一体。',
+  },
+  nav: {
+    pular: '跳到正文',
+    inicio: 'IBF 首页',
+    principal: '主导航',
+    principalCelular: '主导航（手机）',
+    menu: '菜单',
+    idioma: '语言',
+    itens: [
+      { label: '关于我们', hash: 'institucional' },
+      { label: '生产', hash: 'producao' },
+      { label: '市场', hash: 'mercado' },
+      { label: '合作方式', hash: 'negocios' },
+    ],
+    visitarA: '参观',
+    florestaModelo: '示范林',
+  },
+  telefone: '+55 11 4063-5206',
+  papeis,
+  rodape: {
+    resumo: '农村土地产权、林业生产和名贵木材销售。',
+    servicos: '服务',
+    empreendimento: '林业项目',
+    workshop: '非洲桃花心木研讨会（葡萄牙语）',
+    loja: 'Click Mudas 苗木商店（巴西）',
+    faq: '常见问题',
+    enderecos: '地址',
+    acompanhe: '关注我们',
+    noticias: '市场资讯（葡萄牙语）',
+    mudas: ['IBF 不提供免费苗木。如需了解植树造林和环境教育项目，请访问', '环境内容', '（葡萄牙语）。'],
+    direitos: '文字、图片和视频均受版权保护，未经授权禁止转载。',
+    privacidade: '隐私政策',
+  },
+  inicio: {
+    visitar: '参观示范林',
+    conhecer: '了解 IBF',
+    portasRotulo: '我们能为您做什么',
+    proposito: '宗旨',
+    missao: '使命',
+    visao: '愿景',
+    valores: '价值观',
+    historia: '历史',
+    historiaTexto: '从天然木材到人工林：IBF 的由来。',
+    tronco: ['第 ', ' 年，共 18 年'],
+    fotoPendente: '[照片待核实]',
+    mapaRotulo: '世界地图：非洲桃花心木的原产国和生产国，以及主要消费市场',
+    legenda: ['原产地与生产地', '主要消费市场', '巴西人工林木材流向', '国家名单待销售团队核实'],
+    painel: '参考价格面板',
+    painelMeta: '国际非洲桃花心木市场，每立方米离岸价（FOB）',
+    produto: '产品',
+    origem: '产地',
+    fonte: '来源：',
+    cambio: (valor: string, data: string) => `汇率：${data}，1 欧元 = ${valor} 雷亚尔。`,
+    painelCompleto: '查看完整市场面板',
+    florestasBrasil: '巴西人工林',
+    divulgada: (data: string) => `发布于 ${data}`,
+    caminhos: '与 IBF 合作的三种方式',
+    verifique: '决定之前，请核实',
+    conheca: '做任何决定之前，先近距离了解我们的经营。',
+    visitaTitulo: '欢迎实地参观',
+    visitaTexto: '以您名义生长的森林，只需一次参观就能看到。告诉我们您是谁、想了解什么，IBF 团队会与您约定日期。',
+    prefere: '想现在就联系？',
+    ou: '或',
+    form: {
+      nome: '姓名',
+      telefone: '电话（含国家代码）',
+      cidade: '城市和国家',
+      interesse: '意向',
+      opcoes: ['购置土地并营造森林', '出售已种植的木材', '采购木材', '了解 IBF'],
+      quando: '您希望何时参观？',
+      quandoExemplo: '例如：1 月下旬',
+      enviar: '通过 WhatsApp 预约参观',
+      faltando: '请填写姓名和电话，以便团队与您联系。',
+      pronto: '已打开 WhatsApp，消息已准备好，直接发送即可。',
+      msgAbertura: '您好！我想参观 IBF 示范林。',
+      msgCampos: ['姓名', '电话', '城市', '意向', '时间'],
+    },
+    proximaEdicao: '下一期',
+    inscricao: '报名',
+  },
+  heroi: {
+    titulo: ['世界将依赖名贵木材。', '现在就必须种植。'],
+    texto: 'IBF 将农村土地产权、林业生产和木材销售连为一体，营造非洲桃花心木森林。',
+    contadores: c.heroi.contadores.map((x, i) => ({
+      valor: v(x.valor),
+      rotulo: ['在 IBF 拥有土地的业主（位）', '已种植的非洲桃花心木（公顷）', '已种植的树木（棵）', '林业经营年数（始于 2006 年）'][i],
+    })),
+  },
+  portas: [
+    { id: 'adquirir', titulo: '我想购置土地并营造森林', texto: '产权在您名下，经营由 IBF 负责。' },
+    { id: 'vender', titulo: '我想出售已经种植的木材', texto: '森林评估，并与买家对接。' },
+    { id: 'comprar', titulo: '我想采购木材', texto: '来自人工林的非洲桃花心木，来源有据可查。' },
+  ],
+  institucional: {
+    titulo: '一个自 1948 年起植树的家族',
+    historia: [
+      'IBF 的故事始于圣保罗州埃尔库兰迪亚的格拉纳达农场，Juan Martinez Garcia 和 Edith Aquino Garcia 在那里种植大西洋森林的植物。',
+      '第二代把这份事业带到了巴拉那州。1989 年，Higino Aquino 开始用先锋树种修复阿普卡拉纳一处退化的废弃砾石场。',
+      '2006 年，第三代创立了巴西林业研究所，把这些经验转化为专业的林业生产。',
+    ],
+    proposito: '让森林成为代代相传的遗产。',
+    missao: '以严谨的技术和透明的方式规划农村土地、经营非洲桃花心木生产，从种植到木材销售全程负责，同时保护每块土地上的原生林区。',
+    visao: '成为巴西最透明的林业经营者：每个林分都有监测，每笔木材销售都有记录。',
+    valores: [
+      { nome: '透明', texto: '关于土地、经营和市场的清晰信息，数据可供核实。' },
+      { nome: '技术严谨', texto: '经营决策以森林工程、森林调查和科学为依据。' },
+      { nome: '尊重土地', texto: '生产过程保护原生林区，爱护每块土地的土壤和水源。' },
+      { nome: '责任', texto: '对业主、团队和所在社区做出明确的承诺。' },
+      { nome: '恒心', texto: '林业是长期的工作。每个阶段按时完成，不走捷径。' },
+      { nome: '效率', texto: '标准化流程、运用技术，在整个经营中持续改进。' },
+    ],
+    unidades: c.institucional.unidades.map((x) => ({ cidade: cidades[x.cidade] ?? x.cidade, papel: papeis[x.papel] ?? x.papel })),
+  },
+  frase: '好的选择，支撑明天。',
+  linhaDoTempo: c.linhaDoTempo.map((m, i) => ({
+    ...m,
+    ano: m.ano === 'Hoje' ? '今天' : v(m.ano),
+    ...[
+      { titulo: '扎根大西洋森林', texto: 'Aquino Garcia 家族开始在圣保罗州埃尔库兰迪亚的格拉纳达农场种植本土树种。' },
+      { titulo: '巴西桃花心木的鼎盛时期', texto: '亚马孙的天然木材供应国际家具、造船和建筑市场。' },
+      { titulo: '非洲桃花心木引入巴西', texto: '该树种在巴西的首批种植，为替代天然木材的人工林开辟了道路。' },
+      { titulo: '修复退化土地', texto: 'Higino Aquino 开始用先锋树种修复巴拉那州阿普卡拉纳的一处砾石场。' },
+      { titulo: '来源变得重要', texto: '国际市场开始要求热带木材可追溯、来源有据可查。' },
+      { titulo: 'IBF 成立', texto: 'Aquino 兄弟创立巴西林业研究所。' },
+      { titulo: '人工林走向规模化', texto: '名贵木材的商业种植在巴西发展为一项长期产业。' },
+      { titulo: '完整的体系', texto: '农村土地产权、林业生产和木材销售在同一经营中衔接。' },
+    ][i],
+  })),
+  producao: {
+    ...c.producao,
+    titulo: '桃花心木从不着急，林木经营也是如此。',
+    divisao: '土地归您所有，产权和文件齐全。林业经营由 IBF 按照合同约定的模式，在森林工程师的指导下进行。',
+    etapas: c.producao.etapas.map((e, i) => ({
+      ...e,
+      ...[
+        { nome: '种植', texto: '整地、种植，并在森林成形的头几年精心养护。' },
+        { nome: '经营管理', texto: '由森林工程师进行修枝和间伐，培育通直的树干和更高品质的木材。' },
+        { nome: '森林调查', texto: '定期测量记录每个林分的生长、蓄积和健康状况。您可以通过应用程序随时查看。' },
+        { nome: '木材品质', texto: '在周期结束时，木材经过分级，以原木、锯材或单板的形式进入市场。' },
+      ][i],
+    })),
+    contadores: c.producao.contadores.map((x, i) => ({ valor: v(x.valor), rotulo: ['已种植面积（公顷）', '经营中的树木（棵）', '预估蓄积（立方米）'][i] })),
+  },
+  aplicacoes: {
+    ...c.aplicacoes,
+    titulo: '从森林到工业',
+    texto: '非洲桃花心木木材用于家具、船舶、建筑结构、装饰和乐器，销往巴西国内和海外。',
+    itens: c.aplicacoes.itens.map((x, i) => ({ ...x, legenda: ['家具与精细木工', '船舶与造船业', '锯材', '建筑结构', '装饰与乐器', '分级板材'][i] })),
+  },
+  mercado: {
+    titulo: '非洲桃花心木的原产地、种植地和消费地',
+    texto: '该树种原产于西非和中非。如今，巴西的人工林主要供应欧洲和北美的买家。',
+    precos: {
+      ...c.mercado.precos,
+      itens: c.mercado.precos.itens.map((x) => ({ ...x, produto: produto[x.produto] ?? x.produto, espec: espec(x.espec), origem: origem[x.origem] ?? x.origem })),
+    },
+    nota: '以上为西非和中非（非洲桃花心木原产地）的出口参考价格，不代表巴西人工种植非洲桃花心木的价格；后者取决于树龄、等级、数量和谈判。雷亚尔金额按所示汇率换算，仅供参考。',
+    cenario: [
+      { valor: 'R$ 479亿', texto: '2025 年巴西林业总产值，创历史新高' },
+      { valor: 'R$ 410亿', texto: '来自人工林，占总额的 85.6%' },
+      { valor: '22.5%', texto: '的全国人工林产值来自米纳斯吉拉斯州，居各州之首' },
+      { valor: '1040万公顷', texto: '2025 年巴西人工林面积' },
+    ],
+    cenarioFonteNome: '巴西地理与统计研究所（IBGE），《植物采集与人工林生产调查》（PEVS）2025',
+  },
+  negocios: c.negocios.map((n, i) => ({
+    ...n,
+    ...[
+      {
+        titulo: '购置土地并营造森林',
+        texto: '您购置农村土地，产权过户到您名下。IBF 负责种植、养护、经营管理、间伐和木材销售。',
+        verificar: ['土地登记、法定保留地和土地文件', '经营合同的范围、期限和调价方式', '不包含的费用，如产权转让税（ITBI）、契据和农村土地税（ITR）'],
+        botao: '咨询土地事宜',
+        mensagem: '您好！我想咨询购置土地并与 IBF 一起营造森林的事宜。',
+      },
+      {
+        titulo: '出售已种植的木材',
+        texto: '适合已经种植非洲桃花心木的业主：IBF 评估森林，并通过自有平台和合作平台为木材对接买家。',
+        verificar: ['最新的森林调查数据', '树龄、株行距和经营历史', '环境与来源文件'],
+        botao: '提交我的森林信息',
+        mensagem: '您好！我种植了非洲桃花心木，想评估出售木材的可能。',
+      },
+      {
+        titulo: '采购木材',
+        texto: '面向工业企业和买家：来自人工林的非洲桃花心木，来源有据可查。',
+        verificar: ['产品与规格：原木、锯材或单板', '供应量和供货稳定性', '来源文件与可追溯性'],
+        botao: '咨询供货情况',
+        mensagem: '您好！我代表一家买方，想咨询非洲桃花心木木材的供货情况。',
+      },
+    ][i],
+  })),
+  workshop: { titulo: '非洲桃花心木研讨会', data: v(c.workshop.data), frase: v(c.workshop.frase) },
+  contatoBloco: {
+    titulo: '欢迎实地参观',
+    texto: '与团队沟通可购置的土地和经营模式，或预约参观示范林。',
+    telefone: '电话',
+    email: '电子邮件',
+  },
+  faqPagina: {
+    titulo: '常见问题',
+    descricao: '关于土地产权、费用、采伐、木材销售和森林跟踪的解答。',
+    lead: '产权、经营、费用和销售：关于 IBF 模式最常见的问题。',
+    perguntas: [
+      { p: '这是一个共管项目吗？', r: '不是。每位业主对自己的土地和森林拥有完全的自主权，即使种植地位于同一地区。' },
+      { p: '土地登记在我名下吗？', r: '是的，从项目开始就登记在您名下。每块土地都有独立的产权登记。您可以以个人、公司或与合伙人共同的名义购买。' },
+      { p: '我可以去看我的土地吗？', r: '可以，随时都行。每块土地都有独立通道，参观无需预约。' },
+      { p: '土地和森林的强制登记由谁办理？', r: '由 IBF 办理。团队还可以为您的林业项目处理账务，并提供巴西所得税申报所需的信息。' },
+      { p: '为什么前期费用更高？', r: '头几年需要更多工作来让种植成形。之后森林更能自我维持，所需的养护也会减少。' },
+      { p: '还有其他费用吗？', r: '有。产权转让税（ITBI）、契据和每年的农村土地税（ITR）不包含在内。出售加工后的木材涉及采伐、运输和加工费用；出售立木只涉及销售税费。' },
+      { p: '多久可以采伐？', r: '标准周期在第 18 年主伐时结束。也可以提前采伐，您还可以随时出售整个资产（土地和森林）。' },
+      { p: '木材销售有保证吗？', r: '没有销售保证。IBF 研究市场、参加展会、寻找海外合作伙伴，并在自有和第三方平台上推广木材。主要买家是欧洲和北美的进口商。' },
+      { p: '如果发生病虫害或极端天气怎么办？', r: '在种植阶段，病虫害防治由 IBF 负责，并采取预防措施。针对极端事件，可以购买第三方森林保险，费用约为每公顷每年 400 雷亚尔。' },
+      { p: '合同如何调价？', r: '每年按照适合各类经营的一组指数进行调整。' },
+      { p: '为什么没有在 CVM 注册？', r: '因为您直接拥有土地和森林。因此，非洲桃花心木的商业造林不被视为受巴西证券委员会（CVM）监管的证券。' },
+    ] as typeof faq,
+    aviso: '林业生产是一项长期活动，受气候、市场和木材价格变化的影响。',
+  },
+  mogno: {
+    titulo: '非洲桃花心木',
+    descricao: '什么是非洲桃花心木，为什么它的木材价值高，以及销往哪里。',
+    lead: '一种楝科外来树种，生长迅速，出产在巴西和海外都有市场的名贵木材。',
+    porqueTitulo: '这种木材为什么珍贵',
+    porque: [
+      '非洲桃花心木兼具美观、耐用和易于加工的特点，因此附加值高，用于外观和强度都很重要的场合。',
+      '它比其他名贵树种生长更快，从种植到主伐的商业周期约为 18 年。',
+    ],
+    usosTitulo: '用途',
+    usos: ['高端家具', '造船业', '建筑', '单板与层压板', '奢华装饰'],
+    compradoresTitulo: 'IBF 的买家',
+    compradores: '主要买家是欧洲和北美的进口商。每批木材的去向取决于项目的地点和规模。',
+  },
+  privacidade: {
+    titulo: '隐私政策',
+    texto: '本网站不使用表单或跟踪 Cookie。如需了解 IBF 如何处理您的数据，或依据巴西《通用数据保护法》（LGPD）行使您的权利，请发送邮件至',
+  },
+};

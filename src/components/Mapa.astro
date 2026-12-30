@@ -5,6 +5,9 @@ import { geoEqualEarth, geoPath } from 'd3-geo';
 import world from 'world-atlas/countries-110m.json';
 import { mercado } from '../data/conteudo';
 
+interface Props { rotulo?: string }
+const { rotulo = 'Mapa-múndi: países de origem e produção do mogno africano e principais mercados consumidores' } = Astro.props;
+
 const W = 960, H = 500;
 const geo: any = feature(world as any, (world as any).objects.countries);
 geo.features = geo.features.filter((f: any) => f.id !== '010'); // sem Antártida
@@ -31,7 +34,7 @@ const arcos = destinos.map(([x, y]) => {
   return `M${ox.toFixed(1)},${oy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
 });
 ---
-<svg class="mapa" data-fase="3" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa-múndi: países de origem e produção do mogno africano e principais mercados consumidores">
+<svg class="mapa" data-fase="3" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={rotulo}>
   <g class="paises">
     {paises.map((p: any) => <path d={p.d} class={p.papel || undefined} />)}
   </g>

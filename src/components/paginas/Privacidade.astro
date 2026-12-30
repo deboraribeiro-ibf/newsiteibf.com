@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contato } from '../../data/site';
+import { textos, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = textos(lang).privacidade;
+---
+<Base title={P.titulo} lang={lang} rota="/politica-de-privacidade">
+  <header class="cabecalho largura">
+    <h1>{P.titulo}</h1>
+    <!-- TODO: inserir o texto oficial da política de privacidade (LGPD) aprovado pelo jurídico. -->
+    <p class="lead">{P.texto} <a href={`mailto:${contato.email}`}>{contato.email}</a>.</p>
+  </header>
+</Base>

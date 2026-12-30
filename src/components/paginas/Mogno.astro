@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contato from '../Contato.astro';
+import { textos, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const M = textos(lang).mogno;
+---
+<Base title={M.titulo} description={M.descricao} lang={lang} rota="/mogno-africano">
+  <header class="cabecalho largura">
+    <h1>{M.titulo}</h1>
+    <p class="lead">{M.lead}</p>
+  </header>
+
+  <section class="secao">
+    <div class="largura duas">
+      <div>
+        <h2>{M.porqueTitulo}</h2>
+        {M.porque.map((t) => <p>{t}</p>)}
+      </div>
+      <div>
+        <h2>{M.usosTitulo}</h2>
+        <ul class="usos">
+          {M.usos.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="largura">
+      <h2>{M.compradoresTitulo}</h2>
+      <p>{M.compradores}</p>
+    </div>
+  </section>
+
+  <Contato lang={lang} />
+</Base>
+
+<style>
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  @media (max-width: 860px) { .duas { grid-template-columns: 1fr; } }
+  .usos { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linha); }
+  .usos li { padding: 0.8rem 0; border-bottom: 1px solid var(--linha); font: 700 1.6rem/1.1 var(--titulo); text-transform: uppercase; color: var(--escuro); }
+</style>

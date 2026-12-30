@@ -1,0 +1,7 @@
+---
+import Mogno from '../../components/paginas/Mogno.astro';
+import { outrosIdiomas, type Lang } from '../../i18n';
+export const getStaticPaths = () => outrosIdiomas.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<Mogno lang={lang} />

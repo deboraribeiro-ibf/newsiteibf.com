@@ -28,7 +28,8 @@ Em celular e com "reduzir movimento" ligado, as cenas fixadas viram listas comun
 
 | O quê | Arquivo |
 |---|---|
-| Toda a copy da página inicial | `src/data/conteudo.ts` |
+| Toda a copy da página inicial (português) | `src/data/conteudo.ts` |
+| Versões em inglês, espanhol e chinês | `src/i18n/en.ts`, `es.ts`, `zh.ts` (textos de interface em português: `src/i18n/pt.ts`) |
 | Contatos, endereços, redes, menu, links externos, FAQ | `src/data/site.ts` |
 | Cores, fontes, botões, topo, rodapé | `src/styles/global.css`, `src/layouts/Base.astro` |
 | Animações | `src/scripts/movimento.ts` |
@@ -44,12 +45,23 @@ Periodicidade: uma vez por mês, preço e câmbio no mesmo dia. Responsável: D�
 1. Baixe a edição mais recente do ITTO Tropical Timber Market Report (itto.int > Market Information Service, cadastro gratuito).
 2. Nas tabelas de África Ocidental e Gana, copie: tora Acajou/Khaya/N'Gollon (LM), serrada Khaya FAS GMS,
    serrada Khaya ivorensis de Gana (seca ao ar e em estufa) e lâmina faqueada de mogno de Gana. Todos em € por m³ FOB.
-3. Atualize `fonte.edicao` e `fonte.periodo`.
-4. Atualize `cambio.eurBrl` e `cambio.data` juntos. Os valores em reais são calculados sozinhos.
+3. Atualize `fonte.edicao` e `fonte.periodo` (datas no formato AAAA-MM-DD, ex.: `{ de: '2026-12-01', ate: '2026-12-15' }`).
+4. Atualize `cambio.eurBrl` e `cambio.data` juntos (data no formato AAAA-MM-DD). Os valores em reais são calculados sozinhos.
+   Preços, câmbio e datas valem para os quatro idiomas: o site escreve as datas no formato de cada idioma.
 5. Faça o push. O site publica em cerca de um minuto.
 
 Escopo: o ITTO cobre exportações da África Ocidental e Central. Não traz preço de mogno plantado no Brasil,
 e o site deixa isso escrito abaixo da tabela.
+
+## Idiomas
+
+O português fica na raiz (`/`) e as versões em inglês, espanhol e chinês simplificado em `/en/`, `/es/` e `/zh/`,
+com as mesmas páginas. O seletor de idioma fica no cabeçalho.
+
+- Mudou um texto em `src/data/conteudo.ts`? Atualize a mesma frase em `src/i18n/en.ts`, `es.ts` e `zh.ts`.
+- Números, preços, câmbio, fotos e marcadores [A VALIDAR] vêm do arquivo em português e valem para todos os idiomas.
+- O cenário do IBGE (bloco `cenario`) tem os números escritos por extenso em cada idioma: atualize os quatro arquivos quando sair a PEVS nova.
+- As traduções seguem a diretriz de comunicação (sem "investment", "inversión", "投资"). Antes do lançamento, peça revisão de um falante nativo, principalmente no chinês.
 
 ## Copy
 

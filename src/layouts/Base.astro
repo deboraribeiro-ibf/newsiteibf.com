@@ -3,24 +3,31 @@ import '@fontsource/barlow-condensed/700.css';
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { menu, contato, redes, links } from '../data/site';
-import { u, florestaModelo } from '../lib/url';
+import { contato, redes, links } from '../data/site';
+import { textos, idiomas, rotaEm, florestaModeloEm, type Lang } from '../i18n';
+import { u } from '../lib/url';
 
 interface Props {
   title?: string;
   description?: string;
   /** true quando a página abre sobre fundo escuro (topo transparente) */
   heroiEscuro?: boolean;
+  /** idioma da página */
+  lang?: Lang;
+  /** rota da página sem o prefixo do idioma (ex.: "/", "/perguntas-frequentes"), para o seletor de idioma */
+  rota?: string;
 }
-const {
-  title,
-  description = 'O IBF conecta propriedade rural, produção florestal de mogno africano e comercialização de madeira nobre.',
-  heroiEscuro = false,
-} = Astro.props;
-const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : 'IBF Instituto Brasileiro de Florestas | Mogno africano, da terra à madeira nobre';
+const { title, heroiEscuro = false, lang = 'pt', rota = '/' } = Astro.props;
+const t = textos(lang);
+const description = Astro.props.description ?? t.meta.descricao;
+const fullTitle = title ? `${title} | ${t.meta.sufixo}` : t.meta.titulo;
+const atual = idiomas.find((i) => i.lang === lang)!;
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const florestaModelo = () => florestaModeloEm(lang);
+const p = (r: string) => rotaEm(lang, r);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={atual.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,23 +40,36 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0c3733" />
+    {idiomas.map((i) => <link rel="alternate" hreflang={i.htmlLang} href={site + rotaEm(i.lang, rota)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + rotaEm('pt', rota)} />
     <!-- Versão de teste: remover no lançamento -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo">{t.nav.pular}</a>
     <div class="progresso" aria-hidden="true"></div>
     <header class:list={['topo', { solido: !heroiEscuro }]} data-heroi-escuro={heroiEscuro ? '' : undefined}>
       <div class="largura topo-linha">
-        <a href={u('/')} class="marca" aria-label="IBF, página inicial"><Logo /></a>
-        <nav class="menu" aria-label="Principal">
-          {menu.map((m) => <a href={u(m.href)} data-secao={m.href.split('#')[1]}>{m.label}</a>)}
+        <a href={p('/')} class="marca" aria-label={t.nav.inicio}><Logo /></a>
+        <nav class="menu" aria-label={t.nav.principal}>
+          {t.nav.itens.map((m) => <a href={p(`/#${m.hash}`)} data-secao={m.hash}>{m.label}</a>)}
         </nav>
-        <a class="botao" href={florestaModelo()}><span><span class="longo">Visitar a </span>Floresta Modelo</span></a>
+        <details class="idioma">
+          <summary aria-label={`${t.nav.idioma}: ${atual.nome}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18" /></svg>
+            <span>{atual.codigo}</span>
+          </summary>
+          <ul>
+            {idiomas.map((i) => (
+              <li><a href={rotaEm(i.lang, rota)} hreflang={i.htmlLang} lang={i.htmlLang} aria-current={i.lang === lang ? 'true' : undefined}>{i.nome}</a></li>
+            ))}
+          </ul>
+        </details>
+        <a class="botao" href={florestaModelo()}><span><span class="longo">{t.nav.visitarA}</span>{t.nav.florestaModelo}</span></a>
         <details class="menu-mobile">
-          <summary>Menu</summary>
-          <nav aria-label="Principal (celular)">
-            {menu.map((m) => <a href={u(m.href)}>{m.label}</a>)}
+          <summary>{t.nav.menu}</summary>
+          <nav aria-label={t.nav.principalCelular}>
+            {t.nav.itens.map((m) => <a href={p(`/#${m.hash}`)}>{m.label}</a>)}
           </nav>
         </details>
       </div>
@@ -63,38 +83,38 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
       <div class="largura">
         <div class="rodape-grade">
           <div>
-            <a href={u('/')} class="marca" aria-label="IBF, página inicial"><Logo /></a>
-            <p style="margin-top:1.25rem">Propriedade rural, produção florestal e comercialização de madeira nobre.</p>
-            <p><a href={contato.telefoneHref}>{contato.telefone}</a><br /><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+            <a href={p('/')} class="marca" aria-label={t.nav.inicio}><Logo /></a>
+            <p style="margin-top:1.25rem">{t.rodape.resumo}</p>
+            <p><a href={contato.telefoneHref}>{t.telefone}</a><br /><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
           </div>
           <div>
-            <h2>Serviços</h2>
+            <h2>{t.rodape.servicos}</h2>
             <ul>
-              <li><a href={u('/#negocios')}>Empreendimento florestal</a></li>
-              <li><a href={florestaModelo()}>Floresta Modelo</a></li>
-              <li><a href={links.workshop} rel="noopener">Workshop Mogno Africano</a></li>
-              <li><a href={links.clickMudas} rel="noopener">Loja Click Mudas</a></li>
-              <li><a href={u('/perguntas-frequentes')}>Perguntas frequentes</a></li>
+              <li><a href={p('/#negocios')}>{t.rodape.empreendimento}</a></li>
+              <li><a href={florestaModelo()}>{t.nav.florestaModelo}</a></li>
+              <li><a href={links.workshop} rel="noopener">{t.rodape.workshop}</a></li>
+              <li><a href={links.clickMudas} rel="noopener">{t.rodape.loja}</a></li>
+              <li><a href={p('/perguntas-frequentes')}>{t.rodape.faq}</a></li>
             </ul>
           </div>
           <div>
-            <h2>Endereços</h2>
+            <h2>{t.rodape.enderecos}</h2>
             {contato.enderecos.map((e) => (
-              <address><strong>{e.cidade}</strong><br />{e.linhas.length ? e.linhas.join(', ') : e.papel}</address>
+              <address><strong>{e.cidade}</strong><br />{e.linhas.length ? e.linhas.join(', ') : (t.papeis[e.papel] ?? e.papel)}</address>
             ))}
           </div>
           <div>
-            <h2>Acompanhe</h2>
+            <h2>{t.rodape.acompanhe}</h2>
             <ul>
-              <li><a href={links.blog}>Notícias do mercado</a></li>
+              <li><a href={links.blog}>{t.rodape.noticias}</a></li>
               {redes.map((r) => <li><a href={r.href} rel="noopener" target="_blank">{r.nome}</a></li>)}
             </ul>
           </div>
         </div>
-        <p class="rodape-mudas">O IBF não faz doação de mudas. Para projetos de reflorestamento e educação ambiental, acesse o <a href={links.ambiental}>Conteúdo ambiental</a>.</p>
+        <p class="rodape-mudas">{t.rodape.mudas[0]}<a href={links.ambiental}>{t.rodape.mudas[1]}</a>{t.rodape.mudas[2]}</p>
         <div class="rodape-legal">
-          <span>© {new Date().getFullYear()} {contato.razaoSocial}, CNPJ {contato.cnpj}. Textos, imagens e vídeos protegidos por direitos autorais. Reprodução proibida sem autorização.</span>
-          <a href={u('/politica-de-privacidade')}>Política de privacidade</a>
+          <span>© {new Date().getFullYear()} {contato.razaoSocial}, CNPJ {contato.cnpj}. {t.rodape.direitos}</span>
+          <a href={p('/politica-de-privacidade')}>{t.rodape.privacidade}</a>
         </div>
       </div>
     </footer>
@@ -125,6 +145,14 @@ const fullTitle = title ? `${title} | IBF Instituto Brasileiro de Florestas` : '
       document.querySelectorAll('.menu-mobile nav a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
       );
+      // Seletor de idioma e menu do celular: fecham ao clicar fora ou com Esc
+      const abertos = () => document.querySelectorAll<HTMLDetailsElement>('.topo details[open]');
+      document.addEventListener('click', (e) => {
+        abertos().forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') abertos().forEach((d) => { d.removeAttribute('open'); d.querySelector('summary')?.focus(); });
+      });
     </script>
   </body>
 </html>

@@ -1,4 +1,5 @@
-// Copy da página inicial, dobra a dobra.
+// Copy da página inicial, dobra a dobra (português, a versão de referência).
+// As versões em inglês, espanhol e chinês ficam em src/i18n/. Números, preços e câmbio vêm daqui para todos os idiomas.
 // Tudo marcado com AV (a validar) ou AC (a confirmar) aparece no site como marcador
 // tracejado até o diretor validar o dado. Nunca substitua por números inventados.
 
@@ -122,11 +123,12 @@ export const mercado = {
     fonte: {
       nome: 'ITTO Tropical Timber Market Report',
       edicao: '30:22',
-      periodo: '16 a 30 de novembro de 2026',
+      // Período coberto pela edição, no formato AAAA-MM-DD (o site escreve a data em cada idioma).
+      periodo: { de: '2026-11-16', ate: '2026-11-30' },
       url: 'https://www.itto.int/market_information_service/',
     },
-    // Câmbio único usado em todas as conversões. Atualize valor e data juntos.
-    cambio: { eurBrl: 6.07, data: '21/12/2026' },
+    // Câmbio único usado em todas as conversões. Atualize valor e data juntos (data no formato AAAA-MM-DD).
+    cambio: { eurBrl: 6.07, data: '2026-12-21' },
     itens: [
       { produto: 'Tora', espec: 'Acajou / Khaya / N’Gollon, qualidade LM', origem: 'África Ocidental', eur: 220 },
       { produto: 'Madeira serrada', espec: 'Khaya, FAS GMS', origem: 'África Ocidental', eur: 420 },
@@ -137,6 +139,7 @@ export const mercado = {
   },
   nota: 'Preços indicativos de exportação da África Ocidental e Central, onde o mogno africano é nativo. Não representam o preço do mogno africano plantado no Brasil, que depende de idade, classe, volume e negociação. Valores em reais convertidos pelo câmbio indicado, só como referência.',
   // Cenário no Brasil: IBGE, PEVS 2025 (divulgada em 24/09/2026). Atualize todo ano, quando sair a PEVS nova (setembro/outubro).
+  // Os textos traduzidos do cenário ficam em src/i18n/en.ts, es.ts e zh.ts: atualize lá também.
   cenario: [
     { valor: 'R$ 47,9 bi', texto: 'foi o valor da produção florestal brasileira em 2025, recorde da série' },
     { valor: 'R$ 41 bi', texto: 'vieram da silvicultura, as florestas plantadas: 85,6% do total' },
@@ -145,7 +148,7 @@ export const mercado = {
   ],
   cenarioFonte: {
     nome: 'IBGE, Produção da Extração Vegetal e da Silvicultura (PEVS) 2025',
-    data: 'divulgada em 24/09/2026',
+    divulgacao: '2026-09-24', // AAAA-MM-DD
     url: 'https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9105-producao-da-extracao-vegetal-e-da-silvicultura.html',
   },
 };
