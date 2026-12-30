@@ -59,7 +59,8 @@ export const es: Textos = {
   },
   inicio: {
     visitar: 'Visitar el Bosque Modelo',
-    conhecer: 'Conocer el IBF',
+    conhecer: 'Hablar con el IBF',
+    conversarMensagem: '¡Hola! Quiero hablar con el IBF.',
     portasRotulo: 'Cómo podemos ayudar',
     proposito: 'Propósito',
     missao: 'Misión',

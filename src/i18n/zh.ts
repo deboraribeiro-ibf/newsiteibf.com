@@ -60,7 +60,8 @@ export const zh: Textos = {
   },
   inicio: {
     visitar: '参观示范林',
-    conhecer: '了解 IBF',
+    conhecer: '联系 IBF',
+    conversarMensagem: '您好！我想和 IBF 沟通。',
     portasRotulo: '我们能为您做什么',
     proposito: '宗旨',
     missao: '使命',

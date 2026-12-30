@@ -6,6 +6,7 @@ import Logo from '../components/Logo.astro';
 import { contato, redes, links } from '../data/site';
 import { textos, idiomas, rotaEm, florestaModeloEm, type Lang } from '../i18n';
 import { u } from '../lib/url';
+import { iconesRedes } from '../data/icones-redes';
 
 interface Props {
   title?: string;
@@ -65,11 +66,21 @@ const p = (r: string) => rotaEm(lang, r);
             ))}
           </ul>
         </details>
-        <a class="botao aneis-hover" href={florestaModelo()}><span><span class="longo">{t.nav.visitarA}</span>{t.nav.florestaModelo}</span></a>
+        <ul class="redes-topo">
+          {redes.map((r) => (
+            <li><a href={r.href} rel="noopener" target="_blank" aria-label={r.nome} title={r.nome}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconesRedes[r.nome]} /></svg></a></li>
+          ))}
+        </ul>
         <details class="menu-mobile">
           <summary>{t.nav.menu}</summary>
           <nav aria-label={t.nav.principalCelular}>
             {t.nav.itens.map((m) => <a href={p(`/#${m.hash}`)}>{m.label}</a>)}
+            <a class="menu-mobile-floresta" href={florestaModelo()}>{t.nav.visitarA}{t.nav.florestaModelo}</a>
+            <ul class="redes-topo redes-menu">
+              {redes.map((r) => (
+                <li><a href={r.href} rel="noopener" target="_blank" aria-label={r.nome}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconesRedes[r.nome]} /></svg></a></li>
+              ))}
+            </ul>
           </nav>
         </details>
       </div>

@@ -5,7 +5,7 @@ import Tronco from '../Tronco.astro';
 import Mapa from '../Mapa.astro';
 import Fundo from '../Fundo.astro';
 import Parceiros from '../Parceiros.astro';
-import { contato, links } from '../../data/site';
+import { contato, links, whatsappFlorestaModelo } from '../../data/site';
 import { mercado as mercadoBase } from '../../data/conteudo';
 import { u } from '../../lib/url';
 import { textos, florestaModeloEm, rotaEm, dataEm, periodoEm, type Lang } from '../../i18n';
@@ -26,6 +26,7 @@ const periodo = periodoEm(t.locale, mercado.precos.fonte.periodo.de, mercado.pre
 const divulgacao = dataEm(t.locale, mercadoBase.cenarioFonte.divulgacao, { day: '2-digit', month: '2-digit', year: 'numeric' });
 const cenarioFonteUrl = mercadoBase.cenarioFonte.url;
 const pendente = (v: unknown) => typeof v === 'string' && v.startsWith('[');
+const waFloresta = (msg: string) => `https://wa.me/${whatsappFlorestaModelo}?text=${encodeURIComponent(msg)}`;
 const wa = (msg: string) => `https://api.whatsapp.com/send?phone=5511985320039&text=${encodeURIComponent(msg)}`;
 const F = T.form;
 ---
@@ -38,7 +39,7 @@ const F = T.form;
       <p class="lead heroi-texto">{heroi.texto}</p>
       <div class="heroi-acoes">
         <a class="botao aneis-hover" href={florestaModelo()}>{T.visitar}</a>
-        <a class="botao botao-linha aneis-hover" href="#institucional">{T.conhecer}</a>
+        <a class="botao botao-linha aneis-hover" href={waFloresta(T.conversarMensagem)} rel="noopener" target="_blank">{T.conhecer}</a>
       </div>
       <dl class="contadores">
         {heroi.contadores.map((c) => (

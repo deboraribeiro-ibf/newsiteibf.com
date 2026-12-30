@@ -48,7 +48,8 @@ export const pt = {
   },
   inicio: {
     visitar: 'Visitar a Floresta Modelo',
-    conhecer: 'Conhecer o IBF',
+    conhecer: 'Conversar com o IBF',
+    conversarMensagem: 'Olá! Quero conversar com o IBF.',
     portasRotulo: 'Como podemos ajudar',
     proposito: 'Propósito',
     missao: 'Missão',

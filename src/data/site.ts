@@ -24,6 +24,9 @@ export const contato = {
   razaoSocial: 'Instituto Brasileiro de Florestas LTDA',
 };
 
+// WhatsApp da LP da Floresta Modelo (visita.ibflorestas.com.br/floresta-modelo), usado no botão "Conversar com o IBF".
+export const whatsappFlorestaModelo = '554391007361';
+
 export const redes = [
   { nome: 'Instagram', href: 'https://www.instagram.com/ibflorestas/' },
   { nome: 'YouTube', href: 'https://www.youtube.com/channel/UCTmuw_DMyaMfHX_904wiP8g' },

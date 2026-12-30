@@ -70,7 +70,7 @@ img, video { max-width: 100%; display: block; }
 .vermelha { background: var(--vermelho); color: var(--branco); }
 .vermelha h1, .vermelha h2, .vermelha h3 { color: var(--branco); }
 .vermelha .botao-escuro { background: var(--branco); color: var(--vermelho); border-color: var(--branco); }
-.vermelha .botao-vermelho { background: var(--vermelho); color: var(--branco); border-color: var(--vermelho); }
+.vermelha .botao-vermelho { background: var(--vermelho); background-image: none; padding-left: 1.6rem; color: var(--branco); border-color: var(--vermelho); }
 .botao-vermelho:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .botao-escuro:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .vermelha :focus-visible { outline-color: var(--branco); }
@@ -97,15 +97,21 @@ img, video { max-width: 100%; display: block; }
 .botao {
   display: inline-flex; align-items: center; gap: 0.6rem;
   font: 700 0.95rem/1 var(--texto);
-  padding: 1rem 1.6rem;
+  padding: 1rem 1.6rem 1rem 2.85rem;
   border-radius: 999px;
   text-decoration: none;
-  background: var(--lima); color: var(--escuro);
-  border: 1.5px solid var(--lima);
+  /* Botão principal: branco, texto verde-escuro e os dois anéis da marca em vermelho, como detalhe */
+  background: #fbfbf8 var(--aneis-vermelhos) no-repeat 1.15rem 50% / 1.15rem;
+  color: var(--escuro);
+  border: 1.5px solid #fbfbf8;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
-.botao:hover { background: var(--branco); border-color: var(--branco); }
+:root { --aneis-vermelhos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%23c8160d' stroke-width='1.6'/%3E%3Ccircle cx='11.4' cy='12.5' r='5.4' fill='none' stroke='%23c8160d' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.botao:hover { background-color: var(--claro); border-color: var(--claro); }
+/* Sobre fundo claro (cabeçalho depois de rolar, blocos claros): verde-escuro com texto branco */
+.topo.solido .botao, .botao-sobre-claro { background-color: var(--escuro); color: #fbfbf8; border-color: var(--escuro); }
+.topo.solido .botao:hover, .botao-sobre-claro:hover { background-color: #164a45; border-color: #164a45; }
 .botao:active { transform: scale(0.98); }
 /* Anéis do tronco: contornos finos e levemente irregulares que aparecem só enquanto o mouse está sobre os botões principais */
 @media (hover: hover) and (pointer: fine) {
@@ -120,11 +126,11 @@ img, video { max-width: 100%; display: block; }
   .aneis-hover:hover::after { opacity: 0.65; transform: rotate(0.7deg); }
 }
 @media (prefers-reduced-motion: reduce) { .aneis-hover::before, .aneis-hover::after { transition: opacity 0.2s; transform: none !important; } }
-.botao-linha { background: transparent; color: inherit; border-color: currentColor; }
+.botao-linha { background: transparent; background-image: none; padding-left: 1.6rem; color: inherit; border-color: currentColor; }
 .botao-linha:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .escura .botao-linha:hover { background: var(--branco); color: var(--escuro); border-color: var(--branco); }
-.botao-escuro { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
-.botao-vermelho { background: var(--vermelho); color: var(--branco); border-color: var(--vermelho); }
+.botao-escuro { background: var(--escuro); background-image: none; padding-left: 1.6rem; color: var(--branco); border-color: var(--escuro); }
+.botao-vermelho { background: var(--vermelho); background-image: none; padding-left: 1.6rem; color: var(--branco); border-color: var(--vermelho); }
 .botao-vermelho:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .botao-escuro:hover { background: var(--lima); color: var(--escuro); border-color: var(--lima); }
 
@@ -214,3 +220,14 @@ img, video { max-width: 100%; display: block; }
 :lang(zh) .faixa-frase, :lang(zh) .porta-titulo, :lang(zh) .proposito p, :lang(zh) .valor strong, :lang(zh) .aplic-legenda, :lang(zh) .usos li, :lang(zh) .marco h3 { line-height: 1.25; }
 :lang(zh) .cenario li { grid-template-columns: 10.5rem 1fr; }
 :lang(zh) .cenario strong { font-size: 1.6rem; white-space: nowrap; }
+
+/* Redes sociais no topo, no lugar do botão */
+.redes-topo { list-style: none; display: flex; align-items: center; gap: 0.15rem; margin: 0; padding: 0; }
+.redes-topo a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: inherit; opacity: 0.85; transition: opacity 0.2s, background-color 0.2s, color 0.2s; }
+.redes-topo a:hover { opacity: 1; background: rgba(155, 189, 17, 0.18); }
+.redes-topo svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+.menu-mobile .redes-menu { padding-top: 0.75rem; margin-top: 0.5rem; border-top: 1px solid var(--linha); gap: 0.4rem; }
+.menu-mobile .redes-menu a { opacity: 1; padding: 0; border: 0; }
+.menu-mobile-floresta { font-weight: 700; }
+@media (max-width: 640px) { .topo-linha > .redes-topo { display: none; } }
+@media (min-width: 641px) { .menu-mobile .redes-menu { display: none; } }

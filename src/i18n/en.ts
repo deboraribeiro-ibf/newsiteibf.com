@@ -58,7 +58,8 @@ export const en: Textos = {
   },
   inicio: {
     visitar: 'Visit the Model Forest',
-    conhecer: 'About IBF',
+    conhecer: 'Talk to IBF',
+    conversarMensagem: 'Hello! I would like to talk to IBF.',
     portasRotulo: 'How we can help',
     proposito: 'Purpose',
     missao: 'Mission',
