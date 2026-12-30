@@ -37,8 +37,8 @@ const F = T.form;
       <h1 class="heroi-titulo">{heroi.titulo.map((l) => <span class="linha">{l}</span>)}</h1>
       <p class="lead heroi-texto">{heroi.texto}</p>
       <div class="heroi-acoes">
-        <a class="botao" href={florestaModelo()}>{T.visitar}</a>
-        <a class="botao botao-linha" href="#institucional">{T.conhecer}</a>
+        <a class="botao aneis-hover" href={florestaModelo()}>{T.visitar}</a>
+        <a class="botao botao-linha aneis-hover" href="#institucional">{T.conhecer}</a>
       </div>
       <dl class="contadores">
         {heroi.contadores.map((c) => (
@@ -278,7 +278,7 @@ const F = T.form;
       </div>
       <div class="negocios-floresta">
         <p>{T.conheca}</p>
-        <a class="botao" href={florestaModelo()}>{T.visitar}</a>
+        <a class="botao aneis-hover" href={florestaModelo()}>{T.visitar}</a>
       </div>
     </div>
   </section>
@@ -302,7 +302,7 @@ const F = T.form;
           </select>
         </label>
         <label class="largo">{F.quando} <small>{F.opcional}</small><input name="quando" placeholder={F.quandoExemplo} /></label>
-        <button class="botao" type="submit">{F.enviar}</button>
+        <button class="botao aneis-hover" type="submit">{F.enviar}</button>
         <p class="form-nota">{F.obrigatorios}</p>
         <p class="form-aviso" role="status" aria-live="polite"></p>
       </form>

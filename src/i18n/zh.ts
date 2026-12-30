@@ -34,10 +34,10 @@ export const zh: Textos = {
     idioma: '语言',
     itens: [
       { label: '关于我们', hash: 'institucional' },
-      { label: '生产', hash: 'producao' },
-      { label: '市场', hash: 'mercado' },
+      { label: '生产方式', hash: 'producao' },
+      { label: '桃花心木市场', hash: 'mercado' },
       { label: '合作伙伴', hash: 'parceiros' },
-      { label: '合作方式', hash: 'negocios' },
+      { label: '与 IBF 合作', hash: 'negocios' },
     ],
     visitarA: '参观',
     florestaModelo: '示范林',

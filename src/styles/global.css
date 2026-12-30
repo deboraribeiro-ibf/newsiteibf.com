@@ -107,6 +107,19 @@ img, video { max-width: 100%; display: block; }
 }
 .botao:hover { background: var(--branco); border-color: var(--branco); }
 .botao:active { transform: scale(0.98); }
+/* Anéis do tronco: contornos finos e levemente irregulares que aparecem só enquanto o mouse está sobre os botões principais */
+@media (hover: hover) and (pointer: fine) {
+  .aneis-hover { position: relative; }
+  .aneis-hover::before, .aneis-hover::after {
+    content: ''; position: absolute; pointer-events: none; border: 1px solid var(--lima); opacity: 0;
+    transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .aneis-hover::before { inset: -5px -7px -6px -5px; border-radius: 999px 940px 999px 910px / 999px 920px 999px 950px; transform: scale(0.94) rotate(-0.5deg); }
+  .aneis-hover::after { inset: -11px -12px -10px -13px; border-radius: 930px 999px 900px 999px / 950px 999px 920px 999px; border-color: rgba(155, 189, 17, 0.55); transform: scale(0.9) rotate(0.7deg); transition-delay: 0.07s; }
+  .aneis-hover:hover::before { opacity: 0.9; transform: rotate(-0.5deg); }
+  .aneis-hover:hover::after { opacity: 0.65; transform: rotate(0.7deg); }
+}
+@media (prefers-reduced-motion: reduce) { .aneis-hover::before, .aneis-hover::after { transition: opacity 0.2s; transform: none !important; } }
 .botao-linha { background: transparent; color: inherit; border-color: currentColor; }
 .botao-linha:hover { background: var(--escuro); color: var(--branco); border-color: var(--escuro); }
 .escura .botao-linha:hover { background: var(--branco); color: var(--escuro); border-color: var(--branco); }
@@ -128,12 +141,12 @@ img, video { max-width: 100%; display: block; }
 .marca { display: flex; align-items: center; text-decoration: none; }
 .marca svg { height: 2.6rem; width: auto; }
 .menu { display: flex; gap: 1.75rem; margin-left: auto; font-size: 0.88rem; font-weight: 500; }
-.menu a { text-decoration: none; position: relative; padding-block: 0.4rem; }
+.menu a { text-decoration: none; position: relative; padding-block: 0.4rem; white-space: nowrap; }
 .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lima); transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
 .menu a:hover::after, .menu a.ativo::after { transform: scaleX(1); }
 .topo .botao { padding: 0.7rem 1.15rem; font-size: 0.85rem; white-space: nowrap; }
 .menu-mobile { display: none; }
-@media (max-width: 1020px) {
+@media (max-width: 1260px) {
   .menu { display: none; }
   .topo .botao { margin-left: auto; }
   .menu-mobile { display: block; }
@@ -154,7 +167,7 @@ img, video { max-width: 100%; display: block; }
 .idioma ul a { display: block; padding: 0.6rem 0.8rem; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
 .idioma ul a:hover { background: var(--claro); }
 .idioma ul a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--lima); }
-@media (max-width: 1020px) {
+@media (max-width: 1260px) {
   .idioma { margin-left: auto; }
   .topo .idioma + .botao { margin-left: 0; }
   .idioma ul { position: fixed; right: 1.25rem; top: calc(var(--topo) - 0.25rem); }
