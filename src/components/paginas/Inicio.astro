@@ -169,7 +169,10 @@ const F = T.form;
       </div>
     </div>
     <div class="largura producao-pe">
-      <p class="lead producao-divisao">{producao.divisao}</p>
+      <div class="producao-texto">
+        <p class="lead producao-divisao">{producao.divisao}</p>
+        <a class="link-convite" href={florestaModelo()}>{T.verDePerto}</a>
+      </div>
       <dl class="contadores contadores-claros">
         {producao.contadores.map((c) => (
           <div><dt>{c.rotulo}</dt><dd>{pendente(c.valor) ? <span class="av">{c.valor}</span> : <span data-contar={c.valor}>{c.valor}</span>}</dd></div>
@@ -291,15 +294,16 @@ const F = T.form;
       </div>
       <form class="formulario" id="form-visita" novalidate data-faltando={F.faltando} data-pronto={F.pronto} data-abertura={F.msgAbertura} data-campos={JSON.stringify(F.msgCampos)}>
         <label>{F.nome}<input name="nome" autocomplete="name" required /></label>
-        <label>{F.telefone}<input name="telefone" type="tel" autocomplete="tel" required /></label>
-        <label>{F.cidade}<input name="cidade" autocomplete="address-level2" /></label>
+        <label>{F.telefone}<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required /></label>
+        <label>{F.cidade} <small>{F.opcional}</small><input name="cidade" autocomplete="address-level2" /></label>
         <label>{F.interesse}
           <select name="interesse">
             {F.opcoes.map((o) => <option>{o}</option>)}
           </select>
         </label>
-        <label class="largo">{F.quando}<input name="quando" placeholder={F.quandoExemplo} /></label>
+        <label class="largo">{F.quando} <small>{F.opcional}</small><input name="quando" placeholder={F.quandoExemplo} /></label>
         <button class="botao" type="submit">{F.enviar}</button>
+        <p class="form-nota">{F.obrigatorios}</p>
         <p class="form-aviso" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -314,7 +318,7 @@ const F = T.form;
       </div>
       <div class="workshop-acao">
         <p class="workshop-data">{T.proximaEdicao} <span class="av">{workshop.data}</span></p>
-        <a class="botao botao-vermelho" href={links.workshop} rel="noopener">{T.inscricao}</a>
+        <a class="botao botao-linha" href={links.workshop} rel="noopener">{T.inscricao}</a>
       </div>
     </div>
   </section>
@@ -467,6 +471,9 @@ const F = T.form;
   .tronco-ano span { font-size: 3rem; color: var(--escuro); }
   .producao-pe { padding-block: 2rem clamp(5rem, 10vw, 8rem); display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: end; }
   .producao-divisao { margin: 0; color: var(--escuro); }
+  .producao-texto { display: grid; gap: 1.1rem; align-content: start; }
+  .link-convite { justify-self: start; font-weight: 600; color: var(--escuro); text-decoration: underline; text-decoration-color: var(--lima); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-underline-offset 0.25s, color 0.25s; }
+  .link-convite:hover { color: var(--vermelho); text-underline-offset: 3px; }
   .contadores-claros { grid-template-columns: repeat(3, 1fr); border-top-color: var(--linha); }
   .contadores-claros dd { color: var(--escuro); }
   .contadores-claros dd .av { color: var(--cinza); }
@@ -576,6 +583,8 @@ const F = T.form;
   .formulario input:focus, .formulario select:focus { outline: none; border-bottom-color: var(--lima); }
   .formulario input[aria-invalid='true'] { border-bottom-color: #e8a87c; }
   .formulario .botao { grid-column: 1 / -1; justify-self: start; margin-top: 1rem; }
+  .formulario label small { font-weight: 400; opacity: 0.75; font-size: 0.8rem; }
+  .form-nota { grid-column: 1 / -1; margin: -0.4rem 0 0; font-size: 0.8rem; opacity: 0.8; }
   .form-aviso { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; min-height: 1.5em; }
   @media (max-width: 860px) { .visita-grade { grid-template-columns: 1fr; } .formulario { grid-template-columns: 1fr; padding: 1.5rem; } }
 
